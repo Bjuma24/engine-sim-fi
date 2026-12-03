@@ -1,0 +1,54 @@
+=== ../assets/ci_dyno_stock.mr
+  engine: 2JZ [I6] | forced induction: no | max boost: 0 bar
+  displacement: 2.99734 L
+  after starting: 775 rpm (normal direction)
+      rpm  torque Nm   power hp    MAP bar  boost bar actual rpm  air mol/s   fi drive
+     2000      288.9       81.1       1.01       0.00       2000      2.476       0.00
+     4000      356.8      200.4       1.00       0.00       4000      5.249       0.00
+     6000      327.4      275.8       0.98       0.00       6000      7.738       0.00
+  boost 0.5 s after lifting: 0.00 bar
+  RESULT: OK
+=== ../assets/engines/community_edition/ford_coyote_v8.mr
+  engine: Ford Coyote 5.0 [V8] | forced induction: no | max boost: 0 bar
+  displacement: 5.03762 L
+  after starting: 417 rpm (normal direction)
+      rpm  torque Nm   power hp    MAP bar  boost bar actual rpm  air mol/s   fi drive
+     2500      619.2      217.4       1.01       0.00       2500      4.957       0.00
+     5000      754.8      530.0       1.00       0.00       5000     10.459       0.00
+     7000      693.3      681.5       0.98       0.00       7000     14.247       0.00
+  boost 0.5 s after lifting: 0.00 bar
+  RESULT: OK
+  (wrapper imports D:/a/engine-sim-fi/engine-sim-fi/assets/engines/atg-video-1/08_radial_5.mr)
+=== ../assets/_ci_wrapper.mr
+  engine: Radial 5 | forced induction: no | max boost: 0 bar
+  displacement: 9.08798 L
+  after starting: 1712 rpm (normal direction)
+      rpm  torque Nm   power hp    MAP bar  boost bar actual rpm  air mol/s   fi drive
+     1500      346.7       73.0       1.01       0.00       1500      3.857       0.00
+     2500      450.9      158.3       1.01       0.00       2500      7.016       0.00
+  boost 0.5 s after lifting: 0.00 bar
+  RESULT: OK
+=== ../assets/ci_dyno_coyote.mr
+  engine: Ford Coyote 5.0 Supercharged [V8] | forced induction: yes | max boost: 0.7 bar
+  displacement: 5.03762 L
+  after starting: 389 rpm (normal direction)
+      rpm  torque Nm   power hp    MAP bar  boost bar actual rpm  air mol/s   fi drive
+     1500      629.5      132.6       1.31       0.30       1500      4.321       0.00
+     2500     1020.6      358.3       1.51       0.50       2500      8.220       0.00
+     3500     1230.8      604.9       1.70       0.70       3500     12.876       0.00
+     5000     1222.2      858.2       1.68       0.70       5000     18.180       0.00
+     6500     1165.6     1064.0       1.66       0.70       6500     22.868       0.00
+  boost 0.5 s after lifting: 0.00 bar
+  RESULT: OK
+=== ../assets/ci_dyno_f1.mr
+  engine: Mercedes-AMG F1 1.6 Turbo [V6] | forced induction: yes | max boost: 2.5 bar
+  displacement: 1.59844 L
+  after starting: 13975 rpm (normal direction)
+      rpm  torque Nm   power hp    MAP bar  boost bar actual rpm  air mol/s   fi drive
+     5000      212.6      149.3       3.17       2.16       5000     13.853       1.17
+     7000      267.3      262.8       3.30       2.30       7000     18.607       1.55
+     9000      300.4      379.7       3.43       2.44       9000     24.101       1.95
+    11000      319.8      494.1       3.48       2.50      11000     29.688       2.29
+    13000      311.9      569.4       3.46       2.50      13000     35.335       2.74
+  boost 0.5 s after lifting: 0.00 bar
+  RESULT: OK

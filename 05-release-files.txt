@@ -1,0 +1,27 @@
+
+Name                                Length
+----                                ------
+d3dcompiler_47.dll                 4493352
+d3dcsx_47.dll                      1902656
+D3DX10d_43.dll                      568664
+D3DX11d_43.dll                      308056
+d3dx9d_33.dll                      4830552
+D3DX9d_43.dll                      2686808
+dxcompiler.dll                    12380712
+dxil.dll                           1097768
+engine-sim-app.exe                 1091072
+engine-sim-dyno.exe                 640000
+engine-sim-script-interpreter.lib  2171072
+engine-sim.lib                      603146
+jpeg62.dll                          537088
+libjpeg-9.dll                       244224
+libpng16-16.dll                     217600
+libpng16.dll                        198656
+libtiff-5.dll                       461824
+libwebp-7.dll                       442368
+libz.dll                             91648
+SDL2_image.dll                      123904
+SDL2.dll                           1331712
+zlib1.dll                           108544
+
+

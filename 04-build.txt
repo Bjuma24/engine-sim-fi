@@ -1,0 +1,601 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/csv-io/CMakeLists.txt
+  information.cpp
+  csv_data.cpp
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/simple-2d-constraint-solver/CMakeLists.txt
+  rigid_body_system.cpp
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/delta-studio/physics/CMakeLists.txt
+  [BISON][parser] Building parser with bison 3.8.2
+flex-bison/specification.y : warning : 1 shift/reduce conflict [-Wconflicts-sr] [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\piranha\piranha.vcxproj]
+  flex-bison/specification.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+  matrix.cpp
+  Generating Code...
+  system_state.cpp
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/delta-studio/CMakeLists.txt
+  collision_detector.cpp
+  utilities.cpp
+  csv-io.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\csv-io\Release\csv-io.lib
+  ode_solver.cpp
+  euler_ode_solver.cpp
+  [FLEX][lexer] Building scanner with win_flex 2.6.4
+  rk4_ode_solver.cpp
+  constraint.cpp
+  force_generator.cpp
+  rigid_body.cpp
+  sle_solver.cpp
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/piranha/CMakeLists.txt
+  gauss_seidel_sle_solver.cpp
+  yds_animation_action.cpp
+  fixed_position_constraint.cpp
+  static_force_generator.cpp
+  gravity_force_generator.cpp
+  assembly.cpp
+  link_constraint.cpp
+  gaussian_elimination_sle_solver.cpp
+  yds_animation_action_binding.cpp
+  spring.cpp
+  channel_node.cpp
+  line_constraint.cpp
+  collision_geometry.cpp
+  constant_speed_motor.cpp
+  yds_animation_curve.cpp
+  Generating Code...
+  yds_animation_interchange_file.cpp
+  channel_type.cpp
+  Compiling...
+  rolling_constraint.cpp
+  compilation_error.cpp
+  sparse_matrix.cpp
+  constant_rotation_constraint.cpp
+  nsv_ode_solver.cpp
+  generic_rigid_body_system.cpp
+  yds_animation_interchange_file_reader.cpp
+  collision_object.cpp
+  compiler.cpp
+  optimized_nsv_rigid_body_system.cpp
+  clutch_constraint.cpp
+  yds_animation_interchange_file_reader_0_0.cpp
+  conjugate_gradient_sle_solver.cpp
+  rotation_friction_constraint.cpp
+  Generating Code...
+  error_list.cpp
+  collision_primitives.cpp
+  yds_animation_interchange_file_reader_0_1.cpp
+  simple-2d-constraint-solver.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\simple-2d-constraint-solver\Release\simple-2d-constraint-solver.lib
+  float_conversions.cpp
+  yds_animation_mixer.cpp
+  fundamental_types.cpp
+  yds_animation_target.cpp
+  expanding_spring.cpp
+  int_conversions.cpp
+  yds_audio_buffer.cpp
+  yds_audio_device.cpp
+  yds_audio_file.cpp
+  ir_attribute.cpp
+  yds_audio_parameters.cpp
+  yds_audio_source.cpp
+  force_generator.cpp
+  yds_audio_streaming.cpp
+  yds_audio_system.cpp
+  ir_attribute_definition.cpp
+  grid_partition_system.cpp
+  yds_audio_system_object.cpp
+  ir_attribute_definition_list.cpp
+  yds_base.cpp
+  yds_breakdown_timer.cpp
+  ir_attribute_list.cpp
+  hinge_link.cpp
+  yds_breakdown_timer_channel.cpp
+  Generating Code...
+  ir_binary_operator.cpp
+  Compiling...
+  yds_color.cpp
+  ledge_link.cpp
+  yds_context_object.cpp
+  ir_compilation_unit.cpp
+  yds_d3d10_context.cpp
+  ir_context_tree.cpp
+  yds_d3d10_device.cpp
+  mass_spring_system.cpp
+  ir_import_statement.cpp
+  yds_d3d10_gpu_buffer.cpp
+  ir_node.cpp
+  particle.cpp
+  yds_d3d10_input_layout.cpp
+  ir_node_definition.cpp
+  particle_system.cpp
+  yds_d3d10_render_target.cpp
+  ir_parser_structure.cpp
+  yds_d3d10_shader.cpp
+  rigid_body.cpp
+  Generating Code...
+  yds_d3d10_shader_program.cpp
+  rigid_body_link.cpp
+  yds_d3d10_texture.cpp
+  rigid_body_system.cpp
+  yds_d3d11_context.cpp
+  Compiling...
+  ir_unary_operator.cpp
+  ir_value.cpp
+  yds_d3d11_device.cpp
+  spring_link.cpp
+  language_rules.cpp
+  yds_d3d11_gpu_buffer.cpp
+  Generating Code...
+  memory_tracker.cpp
+  node.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_d3d11_gpu_buffer.cpp(15,75): warning C4267: 'argument': conversion from 'size_t' to 'UINT', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_d3d11_input_layout.cpp
+  delta-physics.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\physics\Release\delta-physics.lib
+  node_allocator.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_d3d11_input_layout.cpp(15,75): warning C4267: 'argument': conversion from 'size_t' to 'UINT', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  node_container.cpp
+  yds_d3d11_render_target.cpp
+  node_graph.cpp
+  yds_d3d11_shader.cpp
+  node_output.cpp
+  yds_d3d11_shader_program.cpp
+  node_program.cpp
+  yds_d3d11_texture.cpp
+  no_op_node.cpp
+  path.cpp
+  yds_d3d11_utilities.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_d3d11_utilities.cpp(7,68): warning C4267: 'argument': conversion from 'size_t' to 'UINT', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_depth_buffer.cpp
+  standard_allocator.cpp
+  Generating Code...
+  string_conversions.cpp
+  Compiling...
+  yds_device.cpp
+  vector_constructor.cpp
+  parser.auto.cpp
+  yds_ds8_audio_buffer.cpp
+  yds_ds8_audio_source.cpp
+D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\piranha\parser.auto.cpp(1170,26): warning C4244: 'return': conversion from 'const short' to 'piranha::Parser::state_type', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\piranha\piranha.vcxproj]
+  scanner.auto.cpp
+  yds_ds8_device.cpp
+  Generating Code...
+  yds_ds8_system.cpp
+  yds_dynamic_allocator.cpp
+  yds_error_handler.cpp
+  yds_error_system.cpp
+  yds_file.cpp
+  yds_file_logger.cpp
+  yds_geometry_export_file.cpp
+  piranha.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\piranha\Release\piranha.lib
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/CMakeLists.txt
+  channel_types.cpp
+  yds_geometry_preprocessing.cpp
+  yds_gpu_buffer.cpp
+  yds_input_device.cpp
+  compiler.cpp
+  yds_input_layout.cpp
+  yds_input_system.cpp
+  yds_interchange_file_0_0.cpp
+  yds_interchange_file_0_1.cpp
+  yds_interchange_object.cpp
+  yds_keyboard.cpp
+  engine_context.cpp
+  Generating Code...
+  Compiling...
+  yds_keyboard_aggregator.cpp
+  yds_linked_list.cpp
+  yds_logger.cpp
+  yds_logger_output.cpp
+  language_rules.cpp
+  yds_math.cpp
+  yds_memory_base.cpp
+  yds_monitor.cpp
+  yds_mouse.cpp
+  yds_mouse_aggregator.cpp
+  yds_object_animation_data.cpp
+  yds_object_data.cpp
+  yds_opengl_context.cpp
+  Generating Code...
+  yds_opengl_device.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_opengl_device.cpp(896,117): warning C4312: 'type cast': conversion from 'int' to 'void *' of greater size [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_opengl_device.cpp(1138,121): warning C4312: 'type cast': conversion from 'int' to 'void *' of greater size [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_opengl_device.cpp(1141,112): warning C4312: 'type cast': conversion from 'int' to 'void *' of greater size [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_opengl_device.cpp(1192,96): warning C4312: 'type cast': conversion from 'int' to 'void *' of greater size [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_opengl_gpu_buffer.cpp
+  engine-sim-script-interpreter.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim-script-interpreter.lib
+  yds_opengl_input_layout.cpp
+  yds_opengl_render_target.cpp
+  yds_opengl_shader.cpp
+  yds_opengl_shader_program.cpp
+  yds_opengl_texture.cpp
+  yds_opengl_windows_context.cpp
+  Generating Code...
+  Compiling...
+  yds_rendering_context.cpp
+  yds_render_geometry_channel.cpp
+  yds_render_geometry_format.cpp
+  yds_render_target.cpp
+  yds_shader.cpp
+  yds_shader_program.cpp
+  yds_stat.cpp
+  yds_texture.cpp
+  yds_time_tag_data.cpp
+  yds_timing.cpp
+  yds_tool_animation_file.cpp
+  yds_tool_geometry_file.cpp
+  yds_transform.cpp
+  yds_vulkan_context.cpp
+  yds_vulkan_device.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_vulkan_device.cpp(365,23): warning C4018: '<': signed/unsigned mismatch [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_vulkan_gpu_buffer.cpp
+  yds_vulkan_input_layout.cpp
+  yds_vulkan_render_target.cpp
+  yds_vulkan_shader.cpp
+  yds_vulkan_shader_program.cpp
+  Generating Code...
+  Compiling...
+  yds_vulkan_texture.cpp
+  yds_vulkan_windows_context.cpp
+  yds_window.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_window.cpp(97,22): warning C4244: 'return': conversion from 'float' to 'const int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_window.cpp(101,22): warning C4244: 'return': conversion from 'float' to 'const int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_windows_audio_wave_file.cpp
+  yds_windows_input_device.cpp
+  yds_windows_input_system.cpp
+  yds_windows_key_maps.cpp
+  yds_windows_monitor.cpp
+  yds_windows_window.cpp
+  yds_windows_window_system.cpp
+D:\a\engine-sim-fi\engine-sim-fi\dependencies\submodules\delta-studio\src\yds_windows_window_system.cpp(149,31): warning C4244: 'argument': conversion from 'WPARAM' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\delta-core.vcxproj]
+  yds_window_event_handler.cpp
+  yds_window_system.cpp
+  yds_window_system_object.cpp
+  Generating Code...
+  delta-core.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\Release\delta-core.lib
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/dependencies/submodules/delta-studio/engines/basic/CMakeLists.txt
+  animation.cpp
+  animation_export_data.cpp
+  animation_export_file.cpp
+  animation_group.cpp
+  animation_object_controller.cpp
+  asset_manager.cpp
+  audio_asset.cpp
+  bone.cpp
+  character.cpp
+  color_scale.cpp
+  console.cpp
+  console_shaders.cpp
+  default_shaders.cpp
+  default_ui_shaders.cpp
+  delta_engine.cpp
+  font.cpp
+  font_map.cpp
+  keyframe.cpp
+  material.cpp
+  model_asset.cpp
+  Generating Code...
+  Compiling...
+  os_utilities.cpp
+  path.cpp
+  pose.cpp
+  render_node.cpp
+  render_skeleton.cpp
+  scene_object_asset.cpp
+  shader_base.cpp
+  shader_set.cpp
+  shader_stage.cpp
+  skeleton.cpp
+  texture_asset.cpp
+  text_renderer.cpp
+  ui_renderer.cpp
+  window_handler.cpp
+  Generating Code...
+  delta-basic.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\engines\basic\Release\delta-basic.lib
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/CMakeLists.txt
+  audio_buffer.cpp
+  camshaft.cpp
+  crankshaft.cpp
+  combustion_chamber.cpp
+  connecting_rod.cpp
+  convolution_filter.cpp
+  cylinder_bank.cpp
+  cylinder_head.cpp
+  delay_filter.cpp
+  derivative_filter.cpp
+  direct_throttle_linkage.cpp
+  dynamometer.cpp
+  engine.cpp
+  exhaust_system.cpp
+  forced_induction.cpp
+  feedback_comb_filter.cpp
+  filter.cpp
+  fuel.cpp
+  function.cpp
+  gas_system.cpp
+  Generating Code...
+  Compiling...
+  gaussian_filter.cpp
+  governor.cpp
+  ignition_module.cpp
+  impulse_response.cpp
+  intake.cpp
+  jitter_filter.cpp
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244: 'initializing': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+      D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31):
+      the template instantiation context (the oldest one first) is
+          D:\a\engine-sim-fi\engine-sim-fi\include\jitter_filter.h(53,37):
+          see reference to class template instantiation 'ButterworthLowPassFilter<float>' being compiled
+          D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(56,17):
+          while compiling class template member function 'void ButterworthLowPassFilter<float>::setCutoffFrequency(T_Real,T_Real)'
+          with
+          [
+              T_Real=float
+          ]
+              D:\a\engine-sim-fi\engine-sim-fi\src\jitter_filter.cpp(25,37):
+              see the first reference to 'ButterworthLowPassFilter<float>::setCutoffFrequency' in 'JitterFilter::initialize'
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244: 'initializing': conversion from 'double' to 'const T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244: 'initializing': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244: 'initializing': conversion from 'double' to 'const T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/jitter_filter.cpp')
+  
+  leveling_filter.cpp
+D:\a\engine-sim-fi\engine-sim-fi\src\leveling_filter.cpp(31,41): warning C4244: '=': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  low_pass_filter.cpp
+  part.cpp
+  piston.cpp
+  piston_engine_simulator.cpp
+  simulator.cpp
+  standard_valvetrain.cpp
+  starter_motor.cpp
+  synthesizer.cpp
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(154,49): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(154,29): warning C4267: 'initializing': conversion from 'size_t' to 'const int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(191,27): warning C4244: 'argument': conversion from 'const size_t' to 'double', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244: 'argument': conversion from 'T_Real' to 'T_Data', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:             T_Real=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         and [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:             T_Data=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(198,58): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(215,49): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(287,29): warning C4244: '=': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(298,61): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(298,25): warning C4244: 'initializing': conversion from 'double' to 'const float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(308,63): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(308,27): warning C4244: 'initializing': conversion from 'double' to 'const float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244: 'initializing': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+      D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,31):
+      the template instantiation context (the oldest one first) is
+          D:\a\engine-sim-fi\engine-sim-fi\include\jitter_filter.h(53,37):
+          see reference to class template instantiation 'ButterworthLowPassFilter<float>' being compiled
+          D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(56,17):
+          while compiling class template member function 'void ButterworthLowPassFilter<float>::setCutoffFrequency(T_Real,T_Real)'
+          with
+          [
+              T_Real=float
+          ]
+              D:\a\engine-sim-fi\engine-sim-fi\src\synthesizer.cpp(70,56):
+              see the first reference to 'ButterworthLowPassFilter<float>::setCutoffFrequency' in 'Synthesizer::initialize'
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244: 'initializing': conversion from 'double' to 'const T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(61,24): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244: 'initializing': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,31): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244: 'initializing': conversion from 'double' to 'const T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(62,24): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(64,74): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(65,79): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(66,64): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(67,79): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244: '=': conversion from 'double' to 'T_Real', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:             T_Real=float [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\include\butterworth_low_pass_filter.h(68,82): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim.vcxproj]
+  (compiling source file '../src/synthesizer.cpp')
+  
+  throttle.cpp
+  transmission.cpp
+  utilities.cpp
+  valvetrain.cpp
+  vehicle.cpp
+  Generating Code...
+  Compiling...
+  vehicle_drag_constraint.cpp
+  vtec_valvetrain.cpp
+  Generating Code...
+  engine-sim.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim.lib
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/CMakeLists.txt
+  main.cpp
+  engine_sim_application.cpp
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(554,71): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(574,32): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(911,35): warning C4244: '=': conversion from 't' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(911,35): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(911,35): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(911,35): warning C4244:             t=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(911,35): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(924,40): warning C4244: '=': conversion from 't' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(924,40): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(924,40): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(924,40): warning C4244:             t=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(924,40): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(937,37): warning C4244: '=': conversion from 't' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(937,37): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(937,37): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(937,37): warning C4244:             t=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(937,37): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(950,37): warning C4244: '=': conversion from 't' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(950,37): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(950,37): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(950,37): warning C4244:             t=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(950,37): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(963,45): warning C4244: '=': conversion from 't' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(963,45): warning C4244:         with [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(963,45): warning C4244:         [ [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(963,45): warning C4244:             t=double [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(963,45): warning C4244:         ] [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(979,45): warning C4244: 'argument': conversion from 'const double' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1164,46): warning C4244: 'argument': conversion from 'const int' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1164,33): warning C4244: 'argument': conversion from 'const int' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1242,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1241,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1240,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1239,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1247,22): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1246,55): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1254,9): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_sim_application.cpp(1253,9): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+  geometry_generator.cpp
+  simulation_object.cpp
+  piston_object.cpp
+  connecting_rod_object.cpp
+  ui_element.cpp
+  ui_manager.cpp
+  cylinder_pressure_gauge.cpp
+  ui_math.cpp
+  gauge.cpp
+  crankshaft_object.cpp
+  cylinder_bank_object.cpp
+  cylinder_head_object.cpp
+  ui_button.cpp
+  ui_utilities.cpp
+  combustion_chamber_object.cpp
+  oscilloscope.cpp
+  shaders.cpp
+  engine_view.cpp
+D:\a\engine-sim-fi\engine-sim-fi\src\engine_view.cpp(6,33): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+  Generating Code...
+  Compiling...
+  right_gauge_cluster.cpp
+D:\a\engine-sim-fi\engine-sim-fi\src\right_gauge_cluster.cpp(438,49): warning C4244: '=': conversion from 'float' to 'int', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-app.vcxproj]
+  cylinder_temperature_gauge.cpp
+  labeled_gauge.cpp
+  throttle_display.cpp
+  afr_cluster.cpp
+  fuel_cluster.cpp
+  oscilloscope_cluster.cpp
+  performance_cluster.cpp
+  firing_order_display.cpp
+  load_simulation_cluster.cpp
+  mixer_cluster.cpp
+  info_cluster.cpp
+  file_dialog.cpp
+  Generating Code...
+  engine-sim-app.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim-app.exe
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  delta-physics.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\physics\Release\delta-physics.lib
+  piranha.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\piranha\Release\piranha.lib
+  csv-io.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\csv-io\Release\csv-io.lib
+  delta-core.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\Release\delta-core.lib
+  simple-2d-constraint-solver.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\simple-2d-constraint-solver\Release\simple-2d-constraint-solver.lib
+  engine-sim-script-interpreter.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim-script-interpreter.lib
+  delta-basic.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\dependencies\submodules\delta-studio\engines\basic\Release\delta-basic.lib
+  engine-sim.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim.lib
+  Building Custom Rule D:/a/engine-sim-fi/engine-sim-fi/CMakeLists.txt
+  dyno_test.cpp
+D:\a\engine-sim-fi\engine-sim-fi\tools\dyno_test.cpp(55,36): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data [D:\a\engine-sim-fi\engine-sim-fi\build\engine-sim-dyno.vcxproj]
+  engine-sim-dyno.vcxproj -> D:\a\engine-sim-fi\engine-sim-fi\build\Release\engine-sim-dyno.exe

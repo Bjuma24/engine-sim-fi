@@ -1,0 +1,22 @@
+Chocolatey v2.7.5
+Installing the following packages:
+winflexbison3
+By installing, you accept licenses for the packages.
+Downloading package from source 'https://community.chocolatey.org/api/v2/'
+
+winflexbison3 v2.5.26.20261127 [Approved]
+winflexbison3 package files install completed. Performing other installation steps.
+Downloading winflexbison3 
+  from 'https://github.com/lexxmark/winflexbison/releases/download/v2.5.26/win_flex_bison-2.5.26.zip'
+
+Download of win_flex_bison-2.5.26.zip (1.09 MB) completed.
+Hashes match.
+Extracting C:\Users\runneradmin\AppData\Local\Temp\chocolatey\winflexbison3\2.5.26.20261127\win_flex_bison-2.5.26.zip to C:\ProgramData\chocolatey\lib\winflexbison3\tools...
+C:\ProgramData\chocolatey\lib\winflexbison3\tools
+ ShimGen has successfully created a shim for win_bison.exe
+ ShimGen has successfully created a shim for win_flex.exe
+ The install of winflexbison3 was successful.
+  Deployed to 'C:\ProgramData\chocolatey\lib\winflexbison3\tools'
+
+Chocolatey installed 1/1 packages. 
+ See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).

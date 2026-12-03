@@ -152,8 +152,8 @@ int main(int argc, char **argv) {
     simulator->m_dyno.m_enabled = true;
     simulator->m_dyno.m_hold = true;
 
-    std::printf("  %7s %10s %10s %10s %10s %10s\n",
-        "rpm", "torque Nm", "power hp", "MAP bar", "boost bar", "actual rpm");
+    std::printf("  %7s %10s %10s %10s %10s %10s %10s %10s\n",
+        "rpm", "torque Nm", "power hp", "MAP bar", "boost bar", "actual rpm", "air mol/s", "fi drive");
 
     bool ok = true;
     for (double rpm : rpms) {
@@ -162,27 +162,31 @@ int main(int argc, char **argv) {
         // Settle (turbo spool, plenum filling)
         run(simulator, 3.0, [] {});
 
-        double torque = 0, boost = 0, map = 0, speed = 0;
+        double torque = 0, boost = 0, map = 0, speed = 0, air = 0, drive = 0;
         int n = 0;
         run(simulator, 1.0, [&] {
             torque += simulator->getFilteredDynoTorque();
             boost += engine->getBoostPressure();
             map += engine->getManifoldPressure();
             speed += engine->getRpm();
+            air += engine->getIntakeFlowRate();
+            drive += engine->getIntake(0)->getForcedInduction()->getDrive();
             ++n;
         });
 
         if (n == 0) { ok = false; break; }
-        torque /= n; boost /= n; map /= n; speed /= n;
+        torque /= n; boost /= n; map /= n; speed /= n; air /= n; drive /= n;
 
         const double power = torque * units::rpm(rpm);
-        std::printf("  %7.0f %10.1f %10.1f %10.2f %10.2f %10.0f\n",
+        std::printf("  %7.0f %10.1f %10.1f %10.2f %10.2f %10.0f %10.3f %10.2f\n",
             rpm,
             torque,
             power / 745.7,
             map / units::bar,
             boost / units::bar,
-            speed);
+            speed,
+            air,
+            drive);
 
         if (!std::isfinite(torque) || !std::isfinite(map)) ok = false;
     }

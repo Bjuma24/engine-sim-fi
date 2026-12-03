@@ -76,6 +76,7 @@ jobs:
           Push-Location build
           $exe = ".\Release\engine-sim-dyno.exe"
           & $exe ../assets/ci_dyno_stock.mr 2000 4000 6000 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
+          & $exe ../assets/engines/community_edition/ford_coyote_v8.mr 2500 5000 7000 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
           & $exe ../assets/ci_dyno_coyote.mr 1500 2500 3500 5000 6500 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
           & $exe ../assets/ci_dyno_f1.mr 5000 7000 9000 11000 13000 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
           Pop-Location

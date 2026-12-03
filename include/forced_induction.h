@@ -95,6 +95,9 @@ class ForcedInduction {
         // Torque needed to drive a supercharger [N m] (always >= 0)
         double getDriveTorque() const { return m_driveTorque; }
 
+        // Turbo drive (exhaust flow relative to the spool point), for diagnostics
+        double getDrive() const { return m_drive; }
+
         // Normalized shaft speed [0, ~1.1]
         double getShaftSpeed() const { return m_shaftSpeed; }
 
@@ -119,6 +122,7 @@ class ForcedInduction {
         double m_crankSpeed;
         bool m_venting;
         double m_blowOffEvent;
+        double m_drive;
 };
 
 #endif /* ATG_ENGINE_SIM_FORCED_INDUCTION_H */

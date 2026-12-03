@@ -8,12 +8,23 @@ Starten
 
 Motor kiezen
 ------------
-Open assets\main.mr met Kladblok en zet // voor de motoren die je niet wilt.
-Druk daarna in het programma op Enter om het script opnieuw te laden.
+Page Down = volgende motor, Page Up = vorige motor.
+Het programma toont alle motoren in de map assets\engines (ook submappen).
+Je kunt daar zelf .mr-bestanden bij zetten, ook scripts voor de
+Community Edition die eindigen met run(...).
+Linksboven zie je welke motor geladen is. Bij een fout staat de melding
+in bin\error_log.log.
 
-Meegeleverde motoren (assets\engines\forced_induction):
-- mercedes_amg_f1_v6_turbo.mr      (1.6 V6 turbo, 2.5 bar)
-- ford_coyote_v8_supercharged.mr   (5.0 V8 met twin-screw supercharger)
+Enter = huidige motor opnieuw laden (handig als je het script hebt aangepast).
+
+Bij het opstarten laadt hij assets\main.mr.
+
+Meegeleverde motoren:
+- forced_induction\mercedes_amg_f1_v6_turbo.mr      (1.6 V6 turbo, 2.5 bar)
+- forced_induction\ford_coyote_v8_supercharged.mr   (5.0 V8 met supercharger)
+- community_edition\ford_coyote_v8.mr               (5.0 V8 zonder blower)
+- community_edition\mercedes_amg_f1_v6.mr           (1.6 V6 zonder turbo)
+- plus alle originele motoren van AngeTheGreat
 
 Bediening (belangrijkste)
 -------------------------
@@ -23,6 +34,7 @@ Q W E R  gas
 D        dyno aan/uit, H = toeren vasthouden
 Shift    koppeling, pijltjes omhoog/omlaag = schakelen
 Enter    script opnieuw laden
+PgUp/PgDn  vorige/volgende motor
 
 Turbo of supercharger in je eigen motor
 ---------------------------------------

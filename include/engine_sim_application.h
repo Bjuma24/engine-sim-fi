@@ -90,6 +90,13 @@ class EngineSimApplication {
 
     protected:
         void loadScript();
+
+        // Engine picker (PageUp / PageDown)
+        void scanEngineScripts();
+        void selectEngineScript(int index);
+        std::vector<std::string> m_engineScripts;
+        int m_engineScriptIndex = -1;
+        std::string m_scriptPath = "../assets/main.mr";
         void processEngineInput();
         void renderScene();
 

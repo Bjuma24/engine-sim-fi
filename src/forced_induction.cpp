@@ -38,6 +38,7 @@ ForcedInduction::ForcedInduction() {
     m_crankSpeed = 0.0;
     m_venting = false;
     m_blowOffEvent = 0.0;
+    m_drive = 0.0;
 }
 
 ForcedInduction::~ForcedInduction() {
@@ -137,6 +138,8 @@ void ForcedInduction::update(
         const double drive = (referenceFlow > 0)
             ? (std::max)(0.0, exhaustFlowRate) / (referenceFlow * chargeDensityRatio)
             : 0.0;
+
+        m_drive = drive;
 
         // Shaft speed rises steeply with exhaust energy; the wastegate caps
         // it at the speed that produces max boost.

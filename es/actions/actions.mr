@@ -236,3 +236,39 @@ public node add_gear {
 public node set_transmission => __engine_sim__set_transmission {
     input transmission [transmission];
 }
+
+// run(engine: ..., vehicle: ..., transmission: ...)
+// Same syntax as Engine Simulator - Community Edition, so scripts written for
+// it can be loaded here too.
+private node _default_run_vehicle {
+    alias output __out:
+        vehicle(
+            mass: 1597 * units.kg,
+            drag_coefficient: 0.25,
+            cross_sectional_area: (72 * units.inch) * (72 * units.inch),
+            diff_ratio: 3.42,
+            tire_radius: 10 * units.inch,
+            rolling_resistance: 2000
+        );
+}
+
+private node _default_run_transmission {
+    alias output __out:
+        transmission(max_clutch_torque: 1000 * units.lb_ft)
+            .add_gear(2.97)
+            .add_gear(2.07)
+            .add_gear(1.43)
+            .add_gear(1.00)
+            .add_gear(0.84)
+            .add_gear(0.56);
+}
+
+public node run {
+    input engine;
+    input vehicle: _default_run_vehicle();
+    input transmission: _default_run_transmission();
+
+    set_engine(engine)
+    set_vehicle(vehicle)
+    set_transmission(transmission)
+}

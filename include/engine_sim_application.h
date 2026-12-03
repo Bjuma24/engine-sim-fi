@@ -38,6 +38,16 @@ class EngineSimApplication {
 
         static std::string getBuildVersion() { return s_buildVersion; }
 
+        enum class UiAction {
+            None,
+            LoadEngine,
+            Reload,
+            LoadTheme,
+            Exit
+        };
+
+        void requestUiAction(UiAction action) { m_pendingUiAction = action; }
+
         void initialize(void *instance, ysContextObject::DeviceAPI api);
         void run();
         void destroy();
@@ -97,6 +107,13 @@ class EngineSimApplication {
         std::vector<std::string> m_engineScripts;
         int m_engineScriptIndex = -1;
         std::string m_scriptPath = "../assets/main.mr";
+
+        // Script / theme loading (LOAD ENGINE, RELOAD, LOAD THEME)
+        bool prepareEngineScript(const std::string &path);
+        void applyThemeScript();
+        void reloadEngine();
+        UiAction m_pendingUiAction = UiAction::None;
+        std::string m_themeScriptPath;
         void processEngineInput();
         void renderScene();
 

@@ -8,7 +8,11 @@ Starten
 
 Motor kiezen
 ------------
-Page Down = volgende motor, Page Up = vorige motor.
+Klik linksboven op LOAD ENGINE en kies een .mr-bestand (net als in de
+Community Edition). RELOAD laadt de motor opnieuw, LOAD THEME kiest een
+kleurenthema uit assets\themes.
+
+Of: Page Down = volgende motor, Page Up = vorige motor.
 Het programma toont alle motoren in de map assets\engines (ook submappen).
 Je kunt daar zelf .mr-bestanden bij zetten, ook scripts voor de
 Community Edition die eindigen met run(...).

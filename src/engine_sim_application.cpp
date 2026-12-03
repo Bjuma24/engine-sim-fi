@@ -1,4 +1,5 @@
 #include "../include/engine_sim_application.h"
+#include "../include/file_dialog.h"
 
 #include "../include/piston_object.h"
 #include "../include/connecting_rod_object.h"
@@ -20,6 +21,7 @@
 #include <stdlib.h>
 #include <sstream>
 #include <filesystem>
+#include <cctype>
 #include <fstream>
 #include <algorithm>
 
@@ -356,11 +358,55 @@ void EngineSimApplication::run() {
             break;
         }
 
-        if (m_engine.ProcessKeyDown(ysKey::Code::Return)) {
-            m_audioSource->SetMode(ysAudioSource::Mode::Stop);
-            loadScript();
-            if (m_simulator->getEngine() != nullptr) {
-                m_audioSource->SetMode(ysAudioSource::Mode::Loop);
+        const UiAction uiAction = m_pendingUiAction;
+        m_pendingUiAction = UiAction::None;
+
+        if (uiAction == UiAction::Exit) {
+            break;
+        }
+
+        if (m_engine.ProcessKeyDown(ysKey::Code::Return) || uiAction == UiAction::Reload) {
+            reloadEngine();
+            if (m_infoCluster != nullptr && m_simulator->getEngine() != nullptr) {
+                m_infoCluster->setLogMessage("Reloaded " + m_scriptPath);
+            }
+        }
+
+        if (uiAction == UiAction::LoadEngine) {
+            namespace fs = std::filesystem;
+            std::error_code ec;
+            const std::string initialDir =
+                fs::weakly_canonical(fs::absolute("../assets/engines", ec), ec).string();
+
+            const std::string path = openScriptFileDialog("Load engine", initialDir);
+            if (!path.empty()) {
+                if (prepareEngineScript(path)) {
+                    m_engineScriptIndex = -1;
+                    reloadEngine();
+                    if (m_infoCluster != nullptr && m_simulator->getEngine() != nullptr) {
+                        m_infoCluster->setLogMessage("Loaded " + fs::path(path).filename().string());
+                    }
+                }
+                else if (m_infoCluster != nullptr) {
+                    m_infoCluster->setLogMessage("Could not read " + path);
+                }
+            }
+        }
+
+        if (uiAction == UiAction::LoadTheme) {
+            namespace fs = std::filesystem;
+            std::error_code ec;
+            const std::string initialDir =
+                fs::weakly_canonical(fs::absolute("../assets/themes", ec), ec).string();
+
+            const std::string path = openScriptFileDialog("Load theme", initialDir);
+            if (!path.empty()) {
+                m_themeScriptPath = path;
+                applyThemeScript();
+                refreshUserInterface();
+                if (m_infoCluster != nullptr) {
+                    m_infoCluster->setLogMessage("Theme: " + fs::path(path).filename().string());
+                }
             }
         }
 
@@ -374,11 +420,9 @@ void EngineSimApplication::run() {
                     ? (nextEngine ? 0 : n - 1)
                     : (m_engineScriptIndex + (nextEngine ? 1 : -1) + n) % n;
 
-                m_audioSource->SetMode(ysAudioSource::Mode::Stop);
                 selectEngineScript(index);
-                loadScript();
+                reloadEngine();
                 if (m_simulator->getEngine() != nullptr) {
-                    m_audioSource->SetMode(ysAudioSource::Mode::Loop);
                     m_infoCluster->setLogMessage(
                         "[" + std::to_string(index + 1) + "/" + std::to_string(n) + "] "
                         + m_engineScripts[index]);
@@ -684,21 +728,47 @@ void EngineSimApplication::scanEngineScripts() {
 
 void EngineSimApplication::selectEngineScript(int index) {
     m_engineScriptIndex = index;
-    const std::string &relative = m_engineScripts[index];
+    prepareEngineScript("../assets/" + m_engineScripts[index]);
+}
 
-    std::ifstream file("../assets/" + relative);
-    std::stringstream buffer;
-    buffer << file.rdbuf();
-    const std::string text = buffer.str();
+namespace {
+    std::string readTextFile(const std::string &path) {
+        std::ifstream file(path);
+        std::stringstream buffer;
+        buffer << file.rdbuf();
+        return buffer.str();
+    }
+
+    // Path to use in an import statement: relative to ../assets when the file
+    // lives there (like main.mr does), absolute otherwise.
+    std::string importPathFor(const std::string &path) {
+        namespace fs = std::filesystem;
+        std::error_code ec;
+
+        const fs::path absolute = fs::weakly_canonical(fs::absolute(path, ec), ec);
+        const fs::path assets = fs::weakly_canonical(fs::absolute("../assets", ec), ec);
+
+        const fs::path relative = absolute.lexically_relative(assets);
+        if (!relative.empty() && relative.native().find(fs::path("..").native()) != 0) {
+            return relative.generic_string();
+        }
+
+        return absolute.generic_string();
+    }
+}
+
+bool EngineSimApplication::prepareEngineScript(const std::string &path) {
+    const std::string text = readTextFile(path);
+    if (text.empty()) return false;
 
     if (text.find("public node main") != std::string::npos) {
-        // Old-style script: import it and call main()
-        std::ofstream wrapper("../assets/_selected_engine.mr", std::ios::out);
+        // Open-source style script: import it and call main()
+        std::ofstream wrapper("../assets/_selected_engine.mr", std::ios::out | std::ios::trunc);
         wrapper
-            << "// Generated by the engine picker (PageUp / PageDown)\n"
+            << "// Generated by LOAD ENGINE / PageUp / PageDown\n"
             << "import \"engine_sim.mr\"\n"
             << "import \"themes/default.mr\"\n"
-            << "import \"" << relative << "\"\n\n"
+            << "import \"" << importPathFor(path) << "\"\n\n"
             << "use_default_theme()\n"
             << "main()\n";
         wrapper.close();
@@ -706,8 +776,55 @@ void EngineSimApplication::selectEngineScript(int index) {
         m_scriptPath = "../assets/_selected_engine.mr";
     }
     else {
-        // Script that runs itself (run(...) / set_engine(...) at the bottom)
-        m_scriptPath = "../assets/" + relative;
+        // Script that runs itself (run(...) / set_engine(...)), e.g. scripts
+        // written for the Community Edition
+        m_scriptPath = path;
+    }
+
+    return true;
+}
+
+void EngineSimApplication::applyThemeScript() {
+#ifdef ATG_ENGINE_SIM_PIRANHA_ENABLED
+    if (m_themeScriptPath.empty()) return;
+
+    const std::string text = readTextFile(m_themeScriptPath);
+    const std::string marker = "public node ";
+    const size_t p = text.find(marker + "use_");
+    if (p == std::string::npos) return;
+
+    const size_t start = p + marker.size();
+    size_t end = start;
+    while (end < text.size() && (std::isalnum((unsigned char)text[end]) || text[end] == '_')) ++end;
+    const std::string themeNode = text.substr(start, end - start);
+
+    {
+        std::ofstream wrapper("../assets/_selected_theme.mr", std::ios::out | std::ios::trunc);
+        wrapper
+            << "// Generated by LOAD THEME\n"
+            << "import \"engine_sim.mr\"\n"
+            << "import \"" << importPathFor(m_themeScriptPath) << "\"\n\n"
+            << themeNode << "()\n";
+    }
+
+    es_script::Compiler compiler;
+    compiler.initialize();
+    if (compiler.compile("../assets/_selected_theme.mr")) {
+        const es_script::Compiler::Output output = compiler.execute();
+        configure(output.applicationSettings);
+    }
+    else if (m_infoCluster != nullptr) {
+        m_infoCluster->setLogMessage("Theme error - see bin/error_log.log");
+    }
+    compiler.destroy();
+#endif /* ATG_ENGINE_SIM_PIRANHA_ENABLED */
+}
+
+void EngineSimApplication::reloadEngine() {
+    m_audioSource->SetMode(ysAudioSource::Mode::Stop);
+    loadScript();
+    if (m_simulator->getEngine() != nullptr) {
+        m_audioSource->SetMode(ysAudioSource::Mode::Loop);
     }
 }
 
@@ -761,6 +878,8 @@ void EngineSimApplication::loadScript() {
         transmission = new Transmission;
         transmission->initialize(tParams);
     }
+
+    applyThemeScript();
 
     loadEngine(engine, vehicle, transmission);
     refreshUserInterface();

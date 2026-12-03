@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <cmath>
 #include <fstream>
+#include <filesystem>
 #include <iostream>
 #include <string>
 #include <thread>
@@ -98,9 +99,29 @@ int main(int argc, char **argv) {
         return 2;
     }
 
-    const std::string script = argv[1];
+    std::string script = argv[1];
+    int firstRpmArg = 2;
+
+    // --wrap <file>: load <file> through a generated wrapper that imports it
+    // by absolute path, the same way the LOAD ENGINE button does.
+    if (script == "--wrap" && argc >= 3) {
+        const std::string absolute =
+            std::filesystem::weakly_canonical(std::filesystem::absolute(argv[2])).generic_string();
+        std::ofstream wrapper("../assets/_ci_wrapper.mr", std::ios::out | std::ios::trunc);
+        wrapper
+            << "import \"engine_sim.mr\"\n"
+            << "import \"themes/default.mr\"\n"
+            << "import \"" << absolute << "\"\n\n"
+            << "use_default_theme()\n"
+            << "main()\n";
+        wrapper.close();
+        std::cout << "  (wrapper imports " << absolute << ")\n";
+        script = "../assets/_ci_wrapper.mr";
+        firstRpmArg = 3;
+    }
+
     std::vector<double> rpms;
-    for (int i = 2; i < argc; ++i) rpms.push_back(std::atof(argv[i]));
+    for (int i = firstRpmArg; i < argc; ++i) rpms.push_back(std::atof(argv[i]));
     if (rpms.empty()) rpms = { 2000, 3000, 4000, 5000, 6000 };
 
     std::cout << "=== " << script << "\n";

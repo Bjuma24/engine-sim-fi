@@ -36,6 +36,11 @@ jobs:
             Tee-Object -FilePath ci-logs/02-vcpkg.txt
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
+      - name: Patch piranha for Boost >= 1.85
+        run: |
+          $f = "dependencies\submodules\piranha\src\path.cpp"
+          (Get-Content $f) -replace 'is_complete\(\)', 'is_absolute()' | Set-Content $f
+
       - name: Configure
         run: |
           $env:SDL2DIR = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows"
@@ -43,7 +48,6 @@ jobs:
           cmake -B build -G "Visual Studio 17 2022" -A x64 `
             -DDISCORD_ENABLED=OFF `
             -DES_DYNO_TOOL=ON `
-            -DCMAKE_POLICY_VERSION_MINIMUM="3.5" `
             -DCMAKE_PREFIX_PATH="$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows-static-md" 2>&1 |
             Tee-Object -FilePath ci-logs/03-configure.txt
           if ($LASTEXITCODE -ne 0) { exit 1 }

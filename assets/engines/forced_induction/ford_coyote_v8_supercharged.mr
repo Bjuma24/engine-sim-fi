@@ -1,0 +1,491 @@
+// Ford Coyote 5.0 V8 SUPERCHARGED (Mustang GT + twin-screw blower)
+// Werkt alleen in de aangepaste open-source Engine Simulator (forced-induction patch).
+// Benaderde specs: 93.0 x 92.7 mm, 5038 cc, 12:1, DOHC 32v, redline 7500 rpm
+// Firing order (Ford-nummering): 1-5-4-8-6-3-7-2
+//   Rechterbank: cil. 1-4, linkerbank: cil. 5-8 (van voor naar achter)
+//
+// Laden: importeer dit bestand in assets/main.mr.
+
+import "engine_sim.mr"
+
+units units()
+constants constants()
+impulse_response_library ir_lib()
+label cycle(2 * 360 * units.deg)
+
+private node wires {
+    output wire1: ignition_wire();
+    output wire2: ignition_wire();
+    output wire3: ignition_wire();
+    output wire4: ignition_wire();
+    output wire5: ignition_wire();
+    output wire6: ignition_wire();
+    output wire7: ignition_wire();
+    output wire8: ignition_wire();
+}
+
+// ---------------------------------------------------------------------------
+// Cilinderkop (4 kleppen per cilinder, goed stromend)
+// ---------------------------------------------------------------------------
+private node coyote_head {
+    input intake_camshaft;
+    input exhaust_camshaft;
+    input chamber_volume: 66 * units.cc; // ~9.5:1 voor boost
+    input intake_runner_volume: 160.0 * units.cc;
+    input intake_runner_cross_section_area: 2.1 * units.inch * 2.1 * units.inch;
+    input exhaust_runner_volume: 60.0 * units.cc;
+    input exhaust_runner_cross_section_area: 1.7 * units.inch * 1.7 * units.inch;
+
+    input flow_attenuation: 1.0;
+    input lift_scale: 1.0;
+    input flip_display: false;
+    alias output __out: head;
+
+    function intake_flow(50 * units.thou)
+    intake_flow
+        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
+        .add_flow_sample(50 * lift_scale, 70 * flow_attenuation)
+        .add_flow_sample(100 * lift_scale, 130 * flow_attenuation)
+        .add_flow_sample(150 * lift_scale, 185 * flow_attenuation)
+        .add_flow_sample(200 * lift_scale, 235 * flow_attenuation)
+        .add_flow_sample(250 * lift_scale, 270 * flow_attenuation)
+        .add_flow_sample(300 * lift_scale, 295 * flow_attenuation)
+        .add_flow_sample(350 * lift_scale, 310 * flow_attenuation)
+        .add_flow_sample(400 * lift_scale, 318 * flow_attenuation)
+        .add_flow_sample(450 * lift_scale, 322 * flow_attenuation)
+        .add_flow_sample(500 * lift_scale, 324 * flow_attenuation)
+        .add_flow_sample(550 * lift_scale, 325 * flow_attenuation)
+
+    function exhaust_flow(50 * units.thou)
+    exhaust_flow
+        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
+        .add_flow_sample(50 * lift_scale, 55 * flow_attenuation)
+        .add_flow_sample(100 * lift_scale, 100 * flow_attenuation)
+        .add_flow_sample(150 * lift_scale, 145 * flow_attenuation)
+        .add_flow_sample(200 * lift_scale, 185 * flow_attenuation)
+        .add_flow_sample(250 * lift_scale, 215 * flow_attenuation)
+        .add_flow_sample(300 * lift_scale, 235 * flow_attenuation)
+        .add_flow_sample(350 * lift_scale, 248 * flow_attenuation)
+        .add_flow_sample(400 * lift_scale, 255 * flow_attenuation)
+        .add_flow_sample(450 * lift_scale, 258 * flow_attenuation)
+        .add_flow_sample(500 * lift_scale, 260 * flow_attenuation)
+        .add_flow_sample(550 * lift_scale, 260 * flow_attenuation)
+
+    generic_cylinder_head head(
+        chamber_volume: chamber_volume,
+        intake_runner_volume: intake_runner_volume,
+        intake_runner_cross_section_area: intake_runner_cross_section_area,
+        exhaust_runner_volume: exhaust_runner_volume,
+        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
+
+        intake_port_flow: intake_flow,
+        exhaust_port_flow: exhaust_flow,
+        valvetrain: standard_valvetrain(
+            intake_camshaft: intake_camshaft,
+            exhaust_camshaft: exhaust_camshaft
+        ),
+        flip_display: flip_display
+    )
+}
+
+// ---------------------------------------------------------------------------
+// Nokkenassen: één inlaat- en één uitlaatas per bank
+// Ontsteekmomenten (krukasgraden): 1=0, 5=90, 4=180, 8=270, 6=360, 3=450, 7=540, 2=630
+// ---------------------------------------------------------------------------
+private node coyote_camshaft {
+    input lobe_profile;
+    input intake_lobe_profile: lobe_profile;
+    input exhaust_lobe_profile: lobe_profile;
+    input lobe_separation: 116 * units.deg;
+    input intake_lobe_center: lobe_separation;
+    input exhaust_lobe_center: lobe_separation;
+    input advance: 0 * units.deg;
+    input base_radius: 0.6 * units.inch;
+
+    // bank 0 = linkerbank (cil. 5-8), bank 1 = rechterbank (cil. 1-4)
+    output intake_cam_0: _intake_cam_0;
+    output exhaust_cam_0: _exhaust_cam_0;
+    output intake_cam_1: _intake_cam_1;
+    output exhaust_cam_1: _exhaust_cam_1;
+
+    camshaft_parameters params(
+        advance: advance,
+        base_radius: base_radius
+    )
+
+    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
+    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
+    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
+    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
+
+    label rot(90 * units.deg)
+    label rot360(360 * units.deg)
+
+    // Linkerbank: 5, 6, 7, 8
+    _exhaust_cam_0
+        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
+        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 6
+        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 7
+        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 8
+    _intake_cam_0
+        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
+        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 6
+        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 7
+        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 8
+
+    // Rechterbank: 1, 2, 3, 4
+    _exhaust_cam_1
+        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
+        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 2
+        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 3
+        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 4
+    _intake_cam_1
+        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
+        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 2
+        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 3
+        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 4
+}
+
+private node coyote_flame_speed {
+    alias output __out:
+        function(5.0)
+            .add_sample(0.0, 3.0)
+            .add_sample(5.0, 1.5 * 5.0)
+            .add_sample(10.0, 1.75 * 10.0)
+            .add_sample(15.0, 2.0 * 15.0)
+            .add_sample(20.0, 2.0 * 20.0)
+            .add_sample(25.0, 2.0 * 25.0)
+            .add_sample(30.0, 2.0 * 30.0)
+            .add_sample(35.0, 2.0 * 35.0)
+            .add_sample(40.0, 2.0 * 40.0)
+            .add_sample(45.0, 2.0 * 45.0);
+}
+
+// ---------------------------------------------------------------------------
+// Motor
+// ---------------------------------------------------------------------------
+public node ford_coyote_v8 {
+    alias output __out: engine;
+
+    engine engine(
+        name: "Ford Coyote 5.0 Supercharged [V8]",
+        starter_torque: 200 * units.lb_ft,
+        starter_speed: 200 * units.rpm,
+        redline: 7500 * units.rpm,
+        throttle_gamma: 2.0,
+        fuel: fuel(
+            max_burning_efficiency: 1.0,
+            turbulence_to_flame_speed_ratio: coyote_flame_speed()
+        ),
+        hf_gain: 0.01,
+        noise: 1.0,
+        jitter: 0.4,
+        simulation_frequency: 12000
+    )
+
+    wires wires()
+
+    label bore(93.0 * units.mm)
+    label stroke(92.7 * units.mm)
+    label rod_length(150.7 * units.mm)
+    label rod_mass(550 * units.g)
+    label compression_height(30.0 * units.mm)
+    label crank_mass(23 * units.kg)
+    label flywheel_mass(10 * units.kg)
+    label flywheel_radius(7 * units.inch)
+
+    label crank_moment(
+        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
+    )
+    label flywheel_moment(
+        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
+    )
+    label other_moment( // nokkenassen, poelies, etc. (schatting)
+        disk_moment_of_inertia(mass: 5 * units.kg, radius: 5.0 * units.cm)
+    )
+
+    label v_angle(90 * units.deg)
+    crankshaft c0(
+        throw: stroke / 2,
+        flywheel_mass: flywheel_mass,
+        mass: crank_mass,
+        friction_torque: 15.0 * units.lb_ft,
+        moment_of_inertia:
+            crank_moment + flywheel_moment + other_moment,
+        position_x: 0.0,
+        position_y: 0.0,
+        tdc: 90 * units.deg - (v_angle / 2.0)
+    )
+
+    // Crossplane krukas, journals van voor naar achter
+    // rj0: cil. 1 + 5, rj1: cil. 2 + 6, rj2: cil. 3 + 7, rj3: cil. 4 + 8
+    rod_journal rj0(angle: 90 * units.deg)
+    rod_journal rj1(angle: 0 * units.deg)
+    rod_journal rj2(angle: 180 * units.deg)
+    rod_journal rj3(angle: 270 * units.deg)
+    c0
+        .add_rod_journal(rj0)
+        .add_rod_journal(rj1)
+        .add_rod_journal(rj2)
+        .add_rod_journal(rj3)
+
+    piston_parameters piston_params(
+        mass: 420 * units.g,
+        compression_height: compression_height,
+        wrist_pin_position: 0.0,
+        displacement: 0.0
+    )
+
+    connecting_rod_parameters cr_params(
+        mass: rod_mass,
+        moment_of_inertia: rod_moment_of_inertia(
+            mass: rod_mass,
+            length: rod_length
+        ),
+        center_of_mass: 0.0,
+        length: rod_length
+    )
+
+    intake intake(
+        plenum_volume: 6.0 * units.L,
+        plenum_cross_section_area: 40.0 * units.cm2,
+        intake_flow_rate: k_carb(900.0),
+        runner_flow_rate: k_carb(250.0),
+        runner_length: 14.0 * units.inch,
+        idle_flow_rate: k_carb(0.0),
+        idle_throttle_plate_position: 0.996,
+        velocity_decay: 0.5,
+        forced_induction: supercharger(
+            max_boost: 0.7 * units.bar,
+            full_boost_rpm: 3500 * units.rpm,
+            boost_exponent: 1.0,
+            efficiency: 0.65,
+            intercooler_efficiency: 0.75,
+            bypass_valve: 1.0,
+            whine_volume: 1.0
+        )
+    )
+
+    exhaust_system_parameters es_params(
+        outlet_flow_rate: k_carb(1200.0),
+        primary_tube_length: 24.0 * units.inch,
+        primary_flow_rate: k_carb(500.0),
+        velocity_decay: 1.0
+    )
+
+    exhaust_system exhaust_left(
+        es_params,
+        audio_volume: 3.0,
+        length: 120 * units.inch,
+        impulse_response: ir_lib.mild_exhaust_0
+    )
+    exhaust_system exhaust_right(
+        es_params,
+        audio_volume: 3.0,
+        length: 140 * units.inch,
+        impulse_response: ir_lib.mild_exhaust_0
+    )
+
+    cylinder_bank_parameters bank_params(
+        bore: bore,
+        deck_height: stroke / 2 + rod_length + compression_height
+    )
+
+    label spacing(100 * units.mm)
+
+    // Bank 0 = linkerbank (cil. 5-8)
+    cylinder_bank b0(bank_params, angle: -v_angle / 2.0)
+    // Bank 1 = rechterbank (cil. 1-4)
+    cylinder_bank b1(bank_params, angle: v_angle / 2.0)
+
+    b0
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj0,
+            intake: intake,
+            exhaust_system: exhaust_left,
+            ignition_wire: wires.wire5,
+            sound_attenuation: 1.0,
+            primary_length: 3 * spacing + 2 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj1,
+            intake: intake,
+            exhaust_system: exhaust_left,
+            ignition_wire: wires.wire6,
+            sound_attenuation: 0.95,
+            primary_length: 2 * spacing + 1 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj2,
+            intake: intake,
+            exhaust_system: exhaust_left,
+            ignition_wire: wires.wire7,
+            sound_attenuation: 1.0,
+            primary_length: 1 * spacing + 3 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj3,
+            intake: intake,
+            exhaust_system: exhaust_left,
+            ignition_wire: wires.wire8,
+            sound_attenuation: 0.97,
+            primary_length: 0 * spacing + 5 * units.cm
+        )
+        .set_cylinder_head(
+            coyote_head(
+                intake_camshaft: camshaft.intake_cam_0,
+                exhaust_camshaft: camshaft.exhaust_cam_0,
+                flip_display: false
+            )
+        )
+
+    b1
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj0,
+            intake: intake,
+            exhaust_system: exhaust_right,
+            ignition_wire: wires.wire1,
+            sound_attenuation: 0.98,
+            primary_length: 3 * spacing + 1 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj1,
+            intake: intake,
+            exhaust_system: exhaust_right,
+            ignition_wire: wires.wire2,
+            sound_attenuation: 1.0,
+            primary_length: 2 * spacing + 5 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj2,
+            intake: intake,
+            exhaust_system: exhaust_right,
+            ignition_wire: wires.wire3,
+            sound_attenuation: 0.96,
+            primary_length: 1 * spacing + 7 * units.cm
+        )
+        .add_cylinder(
+            piston: piston(piston_params, blowby: k_28inH2O(0.05)),
+            connecting_rod: connecting_rod(cr_params),
+            rod_journal: rj3,
+            intake: intake,
+            exhaust_system: exhaust_right,
+            ignition_wire: wires.wire4,
+            sound_attenuation: 1.0,
+            primary_length: 0 * spacing + 0 * units.cm
+        )
+        .set_cylinder_head(
+            coyote_head(
+                intake_camshaft: camshaft.intake_cam_1,
+                exhaust_camshaft: camshaft.exhaust_cam_1,
+                flip_display: true
+            )
+        )
+
+    engine
+        .add_cylinder_bank(b0)
+        .add_cylinder_bank(b1)
+
+    engine.add_crankshaft(c0)
+
+    harmonic_cam_lobe intake_lobe(
+        duration_at_50_thou: 236 * units.deg,
+        gamma: 1.1,
+        lift: 13.0 * units.mm,
+        steps: 256
+    )
+
+    harmonic_cam_lobe exhaust_lobe(
+        duration_at_50_thou: 232 * units.deg,
+        gamma: 1.1,
+        lift: 12.0 * units.mm,
+        steps: 256
+    )
+
+    coyote_camshaft camshaft(
+        lobe_profile: "N/A",
+        intake_lobe_profile: intake_lobe,
+        exhaust_lobe_profile: exhaust_lobe,
+        intake_lobe_center: 114 * units.deg,
+        exhaust_lobe_center: 116 * units.deg,
+        base_radius: 0.6 * units.inch
+    )
+
+    function timing_curve(1000 * units.rpm)
+    timing_curve
+        .add_sample(0000 * units.rpm, 12 * units.deg)
+        .add_sample(1000 * units.rpm, 14 * units.deg)
+        .add_sample(2000 * units.rpm, 22 * units.deg)
+        .add_sample(3000 * units.rpm, 28 * units.deg)
+        .add_sample(4000 * units.rpm, 28 * units.deg)
+        .add_sample(5000 * units.rpm, 29 * units.deg)
+        .add_sample(6000 * units.rpm, 30 * units.deg)
+        .add_sample(7000 * units.rpm, 30 * units.deg)
+        .add_sample(8000 * units.rpm, 30 * units.deg)
+
+    ignition_module ignition_module(
+        timing_curve: timing_curve,
+        rev_limit: 7600 * units.rpm,
+        limiter_duration: 0.1
+    )
+    // Firing order 1-5-4-8-6-3-7-2
+    ignition_module
+        .connect_wire(wires.wire1, 0 * 90 * units.deg)
+        .connect_wire(wires.wire5, 1 * 90 * units.deg)
+        .connect_wire(wires.wire4, 2 * 90 * units.deg)
+        .connect_wire(wires.wire8, 3 * 90 * units.deg)
+        .connect_wire(wires.wire6, 4 * 90 * units.deg)
+        .connect_wire(wires.wire3, 5 * 90 * units.deg)
+        .connect_wire(wires.wire7, 6 * 90 * units.deg)
+        .connect_wire(wires.wire2, 7 * 90 * units.deg)
+
+    engine.add_ignition_module(ignition_module)
+}
+
+// ---------------------------------------------------------------------------
+// Auto + versnellingsbak (Mustang GT, 6-bak handgeschakeld)
+// ---------------------------------------------------------------------------
+private node mustang_gt {
+    alias output __out:
+        vehicle(
+            mass: 1700 * units.kg,
+            drag_coefficient: 0.35,
+            cross_sectional_area: (74 * units.inch) * (54 * units.inch),
+            diff_ratio: 3.73,
+            tire_radius: 13.8 * units.inch,
+            rolling_resistance: 300 * units.N
+        );
+}
+
+private node mustang_gt_transmission {
+    alias output __out:
+        transmission(
+            max_clutch_torque: 800 * units.lb_ft
+        )
+        .add_gear(3.66)
+        .add_gear(2.43)
+        .add_gear(1.69)
+        .add_gear(1.32)
+        .add_gear(1.00)
+        .add_gear(0.65);
+}
+
+public node main {
+    set_engine(ford_coyote_v8())
+    set_vehicle(mustang_gt())
+    set_transmission(mustang_gt_transmission())
+}

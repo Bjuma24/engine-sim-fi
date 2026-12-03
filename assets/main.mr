@@ -1,6 +1,10 @@
 import "engine_sim.mr"
 import "themes/default.mr"
-import "engines/atg-video-2/01_subaru_ej25_eh.mr"
+
+// Kies hier je motor (zet // voor de regels die je niet wilt gebruiken)
+import "engines/forced_induction/mercedes_amg_f1_v6_turbo.mr"
+// import "engines/forced_induction/ford_coyote_v8_supercharged.mr"
+// import "engines/atg-video-2/01_subaru_ej25_eh.mr"
 
 use_default_theme()
 main()

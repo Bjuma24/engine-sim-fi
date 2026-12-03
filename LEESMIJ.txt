@@ -1,0 +1,46 @@
+Engine Simulator met turbo en supercharger
+==========================================
+
+Starten
+-------
+1. Pak de zip uit waar je wilt (bijv. op je bureaublad).
+2. Open de map "bin" en dubbelklik op engine-sim-app.exe.
+
+Motor kiezen
+------------
+Open assets\main.mr met Kladblok en zet // voor de motoren die je niet wilt.
+Druk daarna in het programma op Enter om het script opnieuw te laden.
+
+Meegeleverde motoren (assets\engines\forced_induction):
+- mercedes_amg_f1_v6_turbo.mr      (1.6 V6 turbo, 2.5 bar)
+- ford_coyote_v8_supercharged.mr   (5.0 V8 met twin-screw supercharger)
+
+Bediening (belangrijkste)
+-------------------------
+A        ontsteking aan/uit
+S        starter (vasthouden)
+Q W E R  gas
+D        dyno aan/uit, H = toeren vasthouden
+Shift    koppeling, pijltjes omhoog/omlaag = schakelen
+Enter    script opnieuw laden
+
+Turbo of supercharger in je eigen motor
+---------------------------------------
+Voeg aan de intake(...) van je motor toe:
+
+    forced_induction: turbocharger(
+        max_boost: 1.0 * units.bar,
+        spool_rpm: 4000 * units.rpm
+    )
+
+of
+
+    forced_induction: supercharger(
+        max_boost: 0.6 * units.bar,
+        full_boost_rpm: 3000 * units.rpm
+    )
+
+Alle instellingen staan uitgelegd in es\objects\objects.mr (zoek op "Forced induction").
+
+Gebaseerd op de open-source Engine Simulator van AngeTheGreat (MIT-licentie):
+https://github.com/ange-yaghi/engine-sim

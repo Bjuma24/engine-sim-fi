@@ -1,0 +1,112 @@
+name: Build Windows (turbo + supercharger)
+
+on:
+  push:
+    branches: [forced-induction, master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Prepare log folder
+        run: New-Item -ItemType Directory -Force -Path ci-logs | Out-Null
+
+      - name: Install flex and bison
+        run: |
+          choco install winflexbison3 -y --no-progress 2>&1 | Tee-Object -FilePath ci-logs/01-flex-bison.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Install SDL2, SDL2_image and Boost (vcpkg)
+        run: |
+          $vcpkg = "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe"
+          & $vcpkg install sdl2:x64-windows sdl2-image:x64-windows boost-filesystem:x64-windows-static-md 2>&1 |
+            Tee-Object -FilePath ci-logs/02-vcpkg.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Configure
+        run: |
+          $env:SDL2DIR = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows"
+          $env:SDL2IMAGEDIR = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows"
+          cmake -B build -G "Visual Studio 17 2022" -A x64 `
+            -DDISCORD_ENABLED=OFF `
+            -DES_DYNO_TOOL=ON `
+            -DCMAKE_POLICY_VERSION_MINIMUM="3.5" `
+            -DCMAKE_PREFIX_PATH="$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows-static-md" 2>&1 |
+            Tee-Object -FilePath ci-logs/03-configure.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Build
+        run: |
+          cmake --build build --config Release --target engine-sim-app engine-sim-dyno -- /m /v:minimal 2>&1 |
+            Tee-Object -FilePath ci-logs/04-build.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Copy runtime DLLs
+        run: |
+          Copy-Item "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin\*.dll" build\Release\
+          $rt = "dependencies\submodules\delta-studio\dependencies\runtime\x64"
+          if (Test-Path $rt) { Copy-Item "$rt\*" build\Release\ -Recurse -ErrorAction SilentlyContinue }
+          Get-ChildItem build\Release | Format-Table Name, Length | Out-String | Tee-Object -FilePath ci-logs/05-release-files.txt
+
+      - name: Dyno test
+        continue-on-error: true
+        run: |
+          Push-Location build
+          $exe = ".\Release\engine-sim-dyno.exe"
+          & $exe ../assets/ci_dyno_stock.mr 2000 4000 6000 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
+          & $exe ../assets/ci_dyno_coyote.mr 1500 2500 3500 5000 6500 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
+          & $exe ../assets/ci_dyno_f1.mr 5000 7000 9000 11000 13000 2>&1 | Tee-Object -FilePath ../ci-logs/06-dyno.txt -Append
+          Pop-Location
+
+      - name: Package
+        run: |
+          $pkg = "package\engine-sim-turbo"
+          New-Item -ItemType Directory -Force -Path "$pkg\bin" | Out-Null
+          Copy-Item build\Release\engine-sim-app.exe "$pkg\bin\"
+          Copy-Item build\Release\*.dll "$pkg\bin\"
+          Copy-Item assets "$pkg\assets" -Recurse
+          Remove-Item "$pkg\assets\ci_dyno_*.mr"
+          Copy-Item es "$pkg\es" -Recurse
+          $basic = "dependencies\submodules\delta-studio\engines\basic"
+          New-Item -ItemType Directory -Force -Path "$pkg\$basic" | Out-Null
+          Copy-Item "$basic\fonts" "$pkg\$basic\fonts" -Recurse
+          Copy-Item "$basic\shaders" "$pkg\$basic\shaders" -Recurse
+          Copy-Item LEESMIJ.txt "$pkg\" -ErrorAction SilentlyContinue
+          Compress-Archive -Path $pkg -DestinationPath engine-sim-turbo-windows.zip -Force
+          Get-Item engine-sim-turbo-windows.zip | Format-Table Name, Length
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-sim-turbo-windows
+          path: engine-sim-turbo-windows.zip
+
+      - name: Publish logs and build to ci-output branch
+        if: always()
+        run: |
+          New-Item -ItemType Directory -Force -Path ci-out | Out-Null
+          Copy-Item ci-logs\* ci-out\ -ErrorAction SilentlyContinue
+          if (Test-Path engine-sim-turbo-windows.zip) { Copy-Item engine-sim-turbo-windows.zip ci-out\ }
+          "run: ${{ github.run_id }}  commit: ${{ github.sha }}  status: ${{ job.status }}" | Out-File ci-out\STATUS.txt
+          Push-Location ci-out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b ci-output
+          git add -A
+          git commit -q -m "CI output for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-output
+          Pop-Location

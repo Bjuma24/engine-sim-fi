@@ -67,6 +67,11 @@ class Engine : public Part {
         virtual void update(double dt);
 
         virtual double getManifoldPressure() const;
+
+        // Forced induction (supercharger / turbo)
+        bool hasForcedInduction() const;
+        double getBoostPressure() const;
+        double getMaxBoostPressure() const;
         virtual double getIntakeAfr() const;
         virtual double getExhaustO2() const;
         virtual double getRpm() const;

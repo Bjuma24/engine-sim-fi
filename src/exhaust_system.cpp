@@ -11,6 +11,7 @@ ExhaustSystem::ExhaustSystem() {
     m_audioVolume = 0;
     m_velocityDecay = 0;
     m_flow = 0;
+    m_backPressure = 0;
     m_index = -1;
     m_impulseResponse = nullptr;
 }
@@ -63,7 +64,10 @@ void ExhaustSystem::process(double dt) {
     airMix.p_inert = 1.0;
     airMix.p_o2 = 0.0;
 
-    m_atmosphere.reset(units::pressure(1.0, units::atm), units::celcius(25.0), airMix);
+    m_atmosphere.reset(
+        units::pressure(1.0, units::atm) + m_backPressure,
+        units::celcius(25.0),
+        airMix);
     GasSystem::FlowParameters flowParams;
     flowParams.crossSectionArea_0 = m_collectorCrossSectionArea;
     flowParams.crossSectionArea_1 = units::area(10, units::m2);

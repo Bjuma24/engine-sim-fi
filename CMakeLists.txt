@@ -60,6 +60,7 @@ add_library(engine-sim STATIC
     src/dynamometer.cpp
     src/engine.cpp
     src/exhaust_system.cpp
+    src/forced_induction.cpp
     src/feedback_comb_filter.cpp
     src/filter.cpp
     src/fuel.cpp
@@ -104,6 +105,7 @@ add_library(engine-sim STATIC
     include/dynamometer.h
     include/engine.h
     include/exhaust_system.h
+    include/forced_induction.h
     include/feedback_comb_filter.h
     include/filter.h
     include/fuel.h
@@ -319,3 +321,18 @@ target_link_libraries(engine-sim-test
 
 include(GoogleTest)
 gtest_discover_tests(engine-sim-test)
+
+# ========================================================
+# Headless dyno test (used by CI to check forced induction)
+
+option(ES_DYNO_TOOL "Build the headless dyno test tool" OFF)
+
+if (ES_DYNO_TOOL AND PIRANHA_ENABLED)
+    add_executable(engine-sim-dyno tools/dyno_test.cpp)
+    target_link_libraries(engine-sim-dyno
+        engine-sim
+        engine-sim-script-interpreter
+        delta-core)
+    target_include_directories(engine-sim-dyno
+        PUBLIC dependencies/submodules)
+endif ()

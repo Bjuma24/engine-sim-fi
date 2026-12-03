@@ -42,6 +42,10 @@ class ExhaustSystem : public Part {
 
         inline GasSystem *getSystem() { return &m_system; }
 
+        // Extra pressure at the exhaust outlet, e.g. from a turbine [Pa]
+        inline void setBackPressure(double p) { m_backPressure = p; }
+        inline double getBackPressure() const { return m_backPressure; }
+
     protected:
         GasSystem m_atmosphere;
         GasSystem m_system;
@@ -58,6 +62,7 @@ class ExhaustSystem : public Part {
         int m_index;
 
         double m_flow;
+        double m_backPressure;
 };
 
 #endif /* ATG_ENGINE_SIM_EXHAUST_SYSTEM_H */

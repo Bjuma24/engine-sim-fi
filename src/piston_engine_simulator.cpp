@@ -4,6 +4,7 @@
 #include "../include/units.h"
 
 #include <cmath>
+#include <algorithm>
 #include <assert.h>
 #include <chrono>
 #include <set>
@@ -21,6 +22,12 @@ PistonEngineSimulator::PistonEngineSimulator() {
     m_crankshaftLinks = nullptr;
 
     m_exhaustFlowStagingBuffer = nullptr;
+
+    m_cylinderIntakeIndex = nullptr;
+    m_forcedInductionIntakeFlow = nullptr;
+    m_forcedInductionExhaustFlow = nullptr;
+    m_baseFrictionTorque = 0.0;
+    m_hasForcedInduction = false;
 
     m_derivativeFilter.m_dt = 1.0;
     m_fluidSimulationSteps = 8;
@@ -229,6 +236,140 @@ void PistonEngineSimulator::placeAndInitialize() {
     m_engine->getIgnitionModule()->reset();
 
     m_exhaustFlowStagingBuffer = new double[m_engine->getExhaustSystemCount()];
+
+    initializeForcedInduction();
+}
+
+void PistonEngineSimulator::initializeForcedInduction() {
+    const int cylinderCount = m_engine->getCylinderCount();
+    const int intakeCount = m_engine->getIntakeCount();
+
+    m_cylinderIntakeIndex = new int[cylinderCount];
+    m_forcedInductionIntakeFlow = new double[intakeCount];
+    m_forcedInductionExhaustFlow = new double[intakeCount];
+
+    int *cylindersPerIntake = new int[intakeCount];
+    for (int j = 0; j < intakeCount; ++j) {
+        cylindersPerIntake[j] = 0;
+        m_forcedInductionIntakeFlow[j] = 0.0;
+        m_forcedInductionExhaustFlow[j] = 0.0;
+    }
+
+    for (int i = 0; i < cylinderCount; ++i) {
+        CombustionChamber *chamber = m_engine->getChamber(i);
+        Intake *intake =
+            chamber->getCylinderHead()->getIntake(chamber->getPiston()->getCylinderIndex());
+
+        m_cylinderIntakeIndex[i] = -1;
+        for (int j = 0; j < intakeCount; ++j) {
+            if (m_engine->getIntake(j) == intake) {
+                m_cylinderIntakeIndex[i] = j;
+                ++cylindersPerIntake[j];
+                break;
+            }
+        }
+    }
+
+    m_engine->calculateDisplacement();
+    const double displacementPerCylinder = (cylinderCount > 0)
+        ? m_engine->getDisplacement() / cylinderCount
+        : 0.0;
+
+    m_hasForcedInduction = false;
+    for (int j = 0; j < intakeCount; ++j) {
+        ForcedInduction *fi = m_engine->getIntake(j)->getForcedInduction();
+        fi->setDisplacement(displacementPerCylinder * cylindersPerIntake[j]);
+        if (fi->isEnabled()) m_hasForcedInduction = true;
+    }
+
+    delete[] cylindersPerIntake;
+
+    m_baseFrictionTorque = (m_engine->getCrankshaftCount() > 0)
+        ? m_engine->getCrankshaft(0)->getFrictionTorque()
+        : 0.0;
+}
+
+void PistonEngineSimulator::updateForcedInduction(double dt) {
+    if (!m_hasForcedInduction || dt <= 0) return;
+
+    const int cylinderCount = m_engine->getCylinderCount();
+    const int intakeCount = m_engine->getIntakeCount();
+
+    for (int i = 0; i < cylinderCount; ++i) {
+        const int j = m_cylinderIntakeIndex[i];
+        if (j < 0) continue;
+
+        m_forcedInductionExhaustFlow[j] +=
+            m_engine->getChamber(i)->getLastTimestepExhaustFlow();
+    }
+
+    const double crankSpeed = m_engine->getSpeed();
+    double driveTorque = 0.0;
+    double whistleAmplitude = 0.0;
+    double whistleFrequency = 0.0;
+    double blowOff = 0.0;
+    double blowOffVolume = 0.0;
+
+    for (int j = 0; j < intakeCount; ++j) {
+        Intake *intake = m_engine->getIntake(j);
+        ForcedInduction *fi = intake->getForcedInduction();
+
+        if (fi->isEnabled()) {
+            fi->update(
+                dt,
+                crankSpeed,
+                intake->m_throttle,
+                m_forcedInductionExhaustFlow[j] / dt,
+                m_forcedInductionIntakeFlow[j] / dt);
+
+            driveTorque += fi->getDriveTorque();
+
+            const double amplitude = fi->getWhistleAmplitude() * fi->getWhistleVolume();
+            if (amplitude > whistleAmplitude) {
+                whistleAmplitude = amplitude;
+                whistleFrequency = fi->getWhistleFrequency();
+            }
+
+            const double event = fi->consumeBlowOffEvent();
+            if (event > blowOff) {
+                blowOff = event;
+                blowOffVolume = fi->getBlowOffVolume();
+            }
+        }
+
+        m_forcedInductionExhaustFlow[j] = 0.0;
+        m_forcedInductionIntakeFlow[j] = 0.0;
+    }
+
+    // Turbine back pressure on the exhaust systems fed by turbocharged cylinders
+    for (int k = 0; k < m_engine->getExhaustSystemCount(); ++k) {
+        m_engine->getExhaustSystem(k)->setBackPressure(0.0);
+    }
+
+    for (int i = 0; i < cylinderCount; ++i) {
+        const int j = m_cylinderIntakeIndex[i];
+        if (j < 0) continue;
+
+        const ForcedInduction *fi = m_engine->getIntake(j)->getForcedInduction();
+        if (!fi->isEnabled()) continue;
+
+        CombustionChamber *chamber = m_engine->getChamber(i);
+        ExhaustSystem *exhaust =
+            chamber->getCylinderHead()->getExhaustSystem(chamber->getPiston()->getCylinderIndex());
+        exhaust->setBackPressure((std::max)(exhaust->getBackPressure(), fi->getBackPressure()));
+    }
+
+    // Supercharger drive torque is applied as extra crankshaft friction
+    if (m_engine->getCrankshaftCount() > 0) {
+        const double friction = m_baseFrictionTorque + driveTorque;
+        m_crankshaftFrictionConstraints[0].m_minTorque = -friction;
+        m_crankshaftFrictionConstraints[0].m_maxTorque = friction;
+    }
+
+    synthesizer().setForcedInductionAudio(
+        static_cast<float>(whistleFrequency),
+        static_cast<float>(whistleAmplitude),
+        static_cast<float>(blowOff * blowOffVolume));
 }
 
 void PistonEngineSimulator::placeCylinder(int i) {
@@ -310,12 +451,18 @@ void PistonEngineSimulator::simulateStep_() {
         for (int j = 0; j < intakeCount; ++j) {
             m_engine->getIntake(j)->process(fluidTimestep);
             m_engine->getIntake(j)->m_flowRate += m_engine->getIntake(j)->m_flow;
+
+            if (m_hasForcedInduction) {
+                m_forcedInductionIntakeFlow[j] += m_engine->getIntake(j)->m_flow;
+            }
         }
 
         for (int j = 0; j < cylinderCount; ++j) {
             m_engine->getChamber(j)->flow(fluidTimestep);
         }
     }
+
+    updateForcedInduction(timestep);
 
     im->resetIgnitionEvents();
 }
@@ -353,6 +500,14 @@ void PistonEngineSimulator::destroy() {
     if (m_exhaustFlowStagingBuffer != nullptr) delete[] m_exhaustFlowStagingBuffer;
     if (m_system != nullptr) delete m_system;
     if (m_delayFilters != nullptr) delete[] m_delayFilters;
+    if (m_cylinderIntakeIndex != nullptr) delete[] m_cylinderIntakeIndex;
+    if (m_forcedInductionIntakeFlow != nullptr) delete[] m_forcedInductionIntakeFlow;
+    if (m_forcedInductionExhaustFlow != nullptr) delete[] m_forcedInductionExhaustFlow;
+
+    m_cylinderIntakeIndex = nullptr;
+    m_forcedInductionIntakeFlow = nullptr;
+    m_forcedInductionExhaustFlow = nullptr;
+    m_hasForcedInduction = false;
 
     m_crankConstraints = nullptr;
     m_cylinderWallConstraints = nullptr;

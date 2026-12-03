@@ -43,6 +43,8 @@ class PistonEngineSimulator : public Simulator {
     protected:
         void placeAndInitialize();
         void placeCylinder(int i);
+        void initializeForcedInduction();
+        void updateForcedInduction(double dt);
         
     protected:
         virtual void writeToSynthesizer() override;
@@ -66,6 +68,13 @@ class PistonEngineSimulator : public Simulator {
         Vehicle *m_vehicle;
 
         double *m_exhaustFlowStagingBuffer;
+
+        // Forced induction bookkeeping
+        int *m_cylinderIntakeIndex;
+        double *m_forcedInductionIntakeFlow;
+        double *m_forcedInductionExhaustFlow;
+        double m_baseFrictionTorque;
+        bool m_hasForcedInduction;
 
         int m_fluidSimulationSteps;
 };

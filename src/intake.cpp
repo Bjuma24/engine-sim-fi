@@ -51,6 +51,8 @@ void Intake::initialize(Parameters &params) {
     m_crossSectionArea = params.CrossSectionArea;
     m_velocityDecay = params.VelocityDecay;
     m_runnerFlowRate = params.RunnerFlowRate;
+
+    m_forcedInduction.initialize(params.ForcedInductionParams);
 }
 
 void Intake::destroy() {
@@ -84,13 +86,17 @@ void Intake::process(double dt) {
     flowParams.direction_y = -1.0;
     flowParams.dt = dt;
 
-    m_atmosphere.reset(units::pressure(1.0, units::atm), units::celcius(25.0), fuelAirMix);
+    // Air source: ambient air, or compressed air from a supercharger / turbo
+    const double sourcePressure = m_forcedInduction.getOutletPressure();
+    const double sourceTemperature = m_forcedInduction.getOutletTemperature();
+
+    m_atmosphere.reset(sourcePressure, sourceTemperature, fuelAirMix);
     flowParams.system_0 = &m_atmosphere;
     flowParams.system_1 = &m_system;
     flowParams.k_flow = flowAttenuation * m_inputFlowK;
     m_flow = m_system.flow(flowParams);
 
-    m_atmosphere.reset(units::pressure(1.0, units::atm), units::celcius(25.0), fuelMix);
+    m_atmosphere.reset(sourcePressure, sourceTemperature, fuelMix);
     flowParams.system_0 = &m_atmosphere;
     flowParams.system_1 = &m_system;
     flowParams.k_flow = m_idleFlowK;

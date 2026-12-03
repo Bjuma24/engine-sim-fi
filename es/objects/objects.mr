@@ -480,6 +480,86 @@ public node camshaft {
         );
 }
 
+// Forced induction
+//
+// Pass one of these to an intake:
+//   intake intake(..., forced_induction: turbocharger(max_boost: 1.0 * units.bar))
+//
+// All of them expose the same fi_* outputs so the intake can read them.
+public node no_forced_induction {
+    output fi_type: 0.0;
+    output fi_max_boost: 0.0;
+    output fi_full_boost_rpm: 1000.0 * units.rpm;
+    output fi_boost_exponent: 1.0;
+    output fi_spool_time: 0.5;
+    output fi_spool_down_time: 1.5;
+    output fi_compressor_efficiency: 0.7;
+    output fi_intercooler_efficiency: 0.0;
+    output fi_back_pressure: 0.0;
+    output fi_blow_off_valve: 0.0;
+    output fi_whistle_volume: 0.0;
+    output fi_blow_off_volume: 0.0;
+}
+
+// Belt-driven supercharger. Boost follows engine speed.
+//   boost_exponent: 1.0 = roots / twin-screw (boost early),
+//                   2.0 = centrifugal (boost builds with rpm)
+//   bypass_valve:   1.0 = vent boost when the throttle is closed
+public node supercharger {
+    input max_boost: 0.5 * units.bar;
+    input full_boost_rpm: 3000.0 * units.rpm;
+    input boost_exponent: 1.0;
+    input efficiency: 0.6;
+    input intercooler_efficiency: 0.0;
+    input bypass_valve: 1.0;
+    input whine_volume: 1.0;
+
+    output fi_type: 1.0;
+    output fi_max_boost: max_boost;
+    output fi_full_boost_rpm: full_boost_rpm;
+    output fi_boost_exponent: boost_exponent;
+    output fi_spool_time: 0.05;
+    output fi_spool_down_time: 0.05;
+    output fi_compressor_efficiency: efficiency;
+    output fi_intercooler_efficiency: intercooler_efficiency;
+    output fi_back_pressure: 0.0;
+    output fi_blow_off_valve: bypass_valve;
+    output fi_whistle_volume: whine_volume;
+    output fi_blow_off_volume: 0.0;
+}
+
+// Exhaust-driven turbocharger.
+//   spool_rpm:       rpm at which max_boost is reached at full throttle
+//   spool_time:      how fast the turbo spools up [s] (bigger = more lag)
+//   spool_down_time: how fast it slows down when you lift [s]
+//   back_pressure:   exhaust back pressure as a fraction of boost
+//   blow_off_valve:  1.0 = "pssh" when you lift, 0.0 = no valve
+public node turbocharger {
+    input max_boost: 1.0 * units.bar;
+    input spool_rpm: 4000.0 * units.rpm;
+    input spool_time: 0.6;
+    input spool_down_time: 1.5;
+    input efficiency: 0.72;
+    input intercooler_efficiency: 0.7;
+    input back_pressure: 0.4;
+    input blow_off_valve: 1.0;
+    input whistle_volume: 1.0;
+    input blow_off_volume: 1.0;
+
+    output fi_type: 2.0;
+    output fi_max_boost: max_boost;
+    output fi_full_boost_rpm: spool_rpm;
+    output fi_boost_exponent: 2.0;
+    output fi_spool_time: spool_time;
+    output fi_spool_down_time: spool_down_time;
+    output fi_compressor_efficiency: efficiency;
+    output fi_intercooler_efficiency: intercooler_efficiency;
+    output fi_back_pressure: back_pressure;
+    output fi_blow_off_valve: blow_off_valve;
+    output fi_whistle_volume: whistle_volume;
+    output fi_blow_off_volume: blow_off_volume;
+}
+
 // Intake
 public node intake_parameters {
     input plenum_volume: 2.0 * units.L;
@@ -505,6 +585,18 @@ private node _intake => __engine_sim__intake {
     input throttle_gamma [float];
     input runner_length [float];
     input velocity_decay [float];
+    input fi_type [float];
+    input fi_max_boost [float];
+    input fi_full_boost_rpm [float];
+    input fi_boost_exponent [float];
+    input fi_spool_time [float];
+    input fi_spool_down_time [float];
+    input fi_compressor_efficiency [float];
+    input fi_intercooler_efficiency [float];
+    input fi_back_pressure [float];
+    input fi_blow_off_valve [float];
+    input fi_whistle_volume [float];
+    input fi_blow_off_volume [float];
     alias output __out [intake_channel];
 }
 
@@ -520,6 +612,7 @@ public node intake {
     input throttle_gamma: parameters.throttle_gamma;
     input runner_length: parameters.runner_length;
     input velocity_decay: parameters.velocity_decay;
+    input forced_induction: no_forced_induction();
     alias output __out [_intake]:
         _intake(
             plenum_volume: plenum_volume,
@@ -531,7 +624,19 @@ public node intake {
             idle_throttle_plate_position: idle_throttle_plate_position,
             throttle_gamma: throttle_gamma,
             runner_length: runner_length,
-            velocity_decay: velocity_decay
+            velocity_decay: velocity_decay,
+            fi_type: forced_induction.fi_type,
+            fi_max_boost: forced_induction.fi_max_boost,
+            fi_full_boost_rpm: forced_induction.fi_full_boost_rpm,
+            fi_boost_exponent: forced_induction.fi_boost_exponent,
+            fi_spool_time: forced_induction.fi_spool_time,
+            fi_spool_down_time: forced_induction.fi_spool_down_time,
+            fi_compressor_efficiency: forced_induction.fi_compressor_efficiency,
+            fi_intercooler_efficiency: forced_induction.fi_intercooler_efficiency,
+            fi_back_pressure: forced_induction.fi_back_pressure,
+            fi_blow_off_valve: forced_induction.fi_blow_off_valve,
+            fi_whistle_volume: forced_induction.fi_whistle_volume,
+            fi_blow_off_volume: forced_induction.fi_blow_off_volume
         );
 }
 

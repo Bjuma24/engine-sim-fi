@@ -22,6 +22,8 @@ RightGaugeCluster::RightGaugeCluster() {
     m_throttleDisplay = nullptr;
     m_fuelCluster = nullptr;
     m_isAbsolute = false;
+    m_boostGaugeActive = false;
+    m_boostGaugeMax = 0.0f;
 }
 
 RightGaugeCluster::~RightGaugeCluster() {
@@ -189,6 +191,44 @@ void RightGaugeCluster::setEngine(Engine *engine) {
     m_engine = engine;
 }
 
+void RightGaugeCluster::configureBoostGauge() {
+    constexpr float shortenAngle = (float)units::angle(1.0, units::deg);
+
+    const bool usePsi = (m_pressureUnits == "psi" || m_pressureUnits == "inHg");
+    const double maxBoost = m_engine->getMaxBoostPressure();
+    const float maxBoostDisplay = static_cast<float>(
+        usePsi
+            ? units::convert(maxBoost, units::psi)
+            : units::convert(maxBoost, units::bar));
+
+    const float step = usePsi ? 5.0f : 0.5f;
+    const float gaugeMin = usePsi ? -15.0f : -1.0f;
+    const float gaugeMax = std::ceil((maxBoostDisplay * 1.25f) / step) * step;
+
+    if (m_boostGaugeActive && m_boostGaugeMax == gaugeMax) return;
+
+    m_boostGaugeActive = true;
+    m_boostGaugeMax = gaugeMax;
+
+    m_manifoldVacuumGauge->m_title = "BOOST";
+    m_manifoldVacuumGauge->m_unit = usePsi ? "psi" : "bar";
+    m_manifoldVacuumGauge->m_precision = usePsi ? 1 : 2;
+    m_manifoldVacuumGauge->m_gauge->m_min = (int)gaugeMin;
+    m_manifoldVacuumGauge->m_gauge->m_max = (int)std::ceil(gaugeMax);
+    m_manifoldVacuumGauge->m_gauge->m_minorStep = usePsi ? 1 : 1;
+    m_manifoldVacuumGauge->m_gauge->m_majorStep = usePsi ? 5 : 1;
+
+    m_manifoldVacuumGauge->m_gauge->setBandCount(4);
+    m_manifoldVacuumGauge->m_gauge->setBand(
+        { m_app->getBlue(), gaugeMin, 0.0f, 3.0f, 6.0f, shortenAngle, shortenAngle }, 0);
+    m_manifoldVacuumGauge->m_gauge->setBand(
+        { m_app->getForegroundColor(), 0.0f, maxBoostDisplay * 0.8f, 3.0f, 6.0f, shortenAngle, shortenAngle }, 1);
+    m_manifoldVacuumGauge->m_gauge->setBand(
+        { m_app->getOrange(), maxBoostDisplay * 0.8f, maxBoostDisplay * 1.05f, 3.0f, 6.0f, shortenAngle, shortenAngle }, 2);
+    m_manifoldVacuumGauge->m_gauge->setBand(
+        { m_app->getRed(), maxBoostDisplay * 1.05f, gaugeMax, 3.0f, 6.0f, shortenAngle, shortenAngle }, 3);
+}
+
 void RightGaugeCluster::renderTachSpeedCluster(const Bounds &bounds) {
     const Bounds left = bounds.horizontalSplit(0.0f, 0.5f);
     const Bounds right = bounds.horizontalSplit(0.5f, 1.0f);
@@ -245,8 +285,30 @@ void RightGaugeCluster::renderFuelAirCluster(const Bounds &bounds) {
     const Bounds manifoldVacuum = grid.get(right, 0, 0, 1, 1);
     m_manifoldVacuumGauge->m_bounds = manifoldVacuum;
 
+    const bool boosted = (m_engine != nullptr) && m_engine->hasForcedInduction();
+    if (boosted) {
+        configureBoostGauge();
+
+        const bool usePsi = (m_pressureUnits == "psi" || m_pressureUnits == "inHg");
+        const double relative = getManifoldPressure() - ambientPressure;
+        m_manifoldVacuumGauge->m_gauge->m_value = static_cast<float>(
+            usePsi
+                ? units::convert(relative, units::psi)
+                : units::convert(relative, units::bar));
+    }
+    else if (m_boostGaugeActive) {
+        m_boostGaugeActive = false;
+        m_manifoldVacuumGauge->m_title = "MANIFOLD PRESSURE";
+        m_manifoldVacuumGauge->m_precision = 0;
+        m_manifoldVacuumGauge->m_gauge->setBandCount(5);
+        setUnits();
+    }
+
     const double vacuumReading = getManifoldPressureWithUnits(ambientPressure);
-    if (m_isAbsolute) {
+    if (boosted) {
+        /* value already set above */
+    }
+    else if (m_isAbsolute) {
         m_manifoldVacuumGauge->m_gauge->m_value = static_cast<float>(vacuumReading);
     }
     else {

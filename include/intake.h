@@ -4,6 +4,7 @@
 #include "part.h"
 
 #include "gas_system.h"
+#include "forced_induction.h"
 
 class Intake : public Part {
     public:
@@ -34,6 +35,9 @@ class Intake : public Part {
 
             // Velocity decay factor
             double VelocityDecay = 0.5;
+
+            // Optional supercharger / turbocharger
+            ForcedInduction::Parameters ForcedInductionParams;
         };
 
     public:
@@ -50,6 +54,10 @@ class Intake : public Part {
         inline double getRunnerLength() const { return m_runnerLength; }
         inline double getPlenumCrossSectionArea() const { return m_crossSectionArea; }
         inline double getVelocityDecay() const { return m_velocityDecay; }
+
+        inline ForcedInduction *getForcedInduction() { return &m_forcedInduction; }
+        inline const ForcedInduction *getForcedInduction() const { return &m_forcedInduction; }
+        inline bool hasForcedInduction() const { return m_forcedInduction.isEnabled(); }
 
         GasSystem m_system;
         double m_throttle;
@@ -69,6 +77,7 @@ class Intake : public Part {
         double m_velocityDecay;
 
         GasSystem m_atmosphere;
+        ForcedInduction m_forcedInduction;
 };
 
 #endif /* ATG_ENGINE_SIM_INTAKE_H */

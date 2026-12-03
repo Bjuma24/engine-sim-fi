@@ -26,6 +26,16 @@ Synthesizer::Synthesizer() {
     m_run = true;
     m_thread = nullptr;
     m_filters = nullptr;
+
+    m_fiWhistleFrequency = 0.0f;
+    m_fiWhistleAmplitude = 0.0f;
+    m_fiBlowOffTrigger = 0.0f;
+    m_fiWhistlePhase = 0.0;
+    m_fiWhistleFrequencySmoothed = 0.0f;
+    m_fiWhistleAmplitudeSmoothed = 0.0f;
+    m_fiBlowOffEnvelope = 0.0f;
+    m_fiBlowOffFilter0 = 0.0f;
+    m_fiBlowOffFilter1 = 0.0f;
 }
 
 Synthesizer::~Synthesizer() {
@@ -318,7 +328,9 @@ int16_t Synthesizer::renderAudio(int inputSample) {
     signal = m_antialiasing.fast_f(signal);
 
     m_levelingFilter.p_target = m_audioParameters.levelerTarget;
-    const float v_leveled = m_levelingFilter.f(signal) * m_audioParameters.volume;
+    const float v_leveled =
+        (m_levelingFilter.f(signal) + renderForcedInductionAudio())
+        * m_audioParameters.volume;
     int r_int = std::lround(v_leveled);
     if (r_int > INT16_MAX) {
         r_int = INT16_MAX;
@@ -328,6 +340,72 @@ int16_t Synthesizer::renderAudio(int inputSample) {
     }
 
     return static_cast<int16_t>(r_int);
+}
+
+void Synthesizer::setForcedInductionAudio(
+    float whistleFrequency,
+    float whistleAmplitude,
+    float blowOff)
+{
+    m_fiWhistleFrequency.store(whistleFrequency, std::memory_order_relaxed);
+    m_fiWhistleAmplitude.store(whistleAmplitude, std::memory_order_relaxed);
+    if (blowOff > 0.0f) {
+        m_fiBlowOffTrigger.store(blowOff, std::memory_order_relaxed);
+    }
+}
+
+float Synthesizer::renderForcedInductionAudio() {
+    constexpr double TwoPi = 6.283185307179586;
+    const float sampleRate = (m_audioSampleRate > 0) ? m_audioSampleRate : 44100.0f;
+    const float dt = 1.0f / sampleRate;
+
+    const float targetFrequency = m_fiWhistleFrequency.load(std::memory_order_relaxed);
+    const float targetAmplitude = m_fiWhistleAmplitude.load(std::memory_order_relaxed);
+
+    const float trigger = m_fiBlowOffTrigger.exchange(0.0f, std::memory_order_relaxed);
+    if (trigger > m_fiBlowOffEnvelope) {
+        m_fiBlowOffEnvelope = trigger;
+    }
+
+    if (targetAmplitude <= 0.0f
+        && m_fiWhistleAmplitudeSmoothed < 1E-4f
+        && m_fiBlowOffEnvelope < 1E-4f)
+    {
+        m_fiWhistleAmplitudeSmoothed = 0.0f;
+        m_fiBlowOffEnvelope = 0.0f;
+        return 0.0f;
+    }
+
+    // Smooth parameter changes to avoid clicks
+    const float k_smooth = 1.0f - std::exp(-dt / 0.03f);
+    m_fiWhistleFrequencySmoothed +=
+        (targetFrequency - m_fiWhistleFrequencySmoothed) * k_smooth;
+    m_fiWhistleAmplitudeSmoothed +=
+        (targetAmplitude - m_fiWhistleAmplitudeSmoothed) * k_smooth;
+
+    // Whistle: fundamental plus a quieter overtone
+    m_fiWhistlePhase += TwoPi * m_fiWhistleFrequencySmoothed * dt;
+    if (m_fiWhistlePhase > TwoPi) m_fiWhistlePhase -= TwoPi;
+
+    const float whistle =
+        (float)(std::sin(m_fiWhistlePhase) + 0.25 * std::sin(2.0 * m_fiWhistlePhase))
+        * 1500.0f * m_fiWhistleAmplitudeSmoothed;
+
+    // Blow-off valve: band-limited noise burst with exponential decay
+    float blowOff = 0.0f;
+    if (m_fiBlowOffEnvelope > 1E-4f) {
+        const float noise = 2.0f * ((float)rand() / RAND_MAX) - 1.0f;
+        const float a = 1.0f - std::exp(-dt * (float)TwoPi * 3500.0f);
+        const float b = 1.0f - std::exp(-dt * (float)TwoPi * 500.0f);
+        m_fiBlowOffFilter0 += (noise - m_fiBlowOffFilter0) * a;   // low-pass
+        m_fiBlowOffFilter1 += (m_fiBlowOffFilter0 - m_fiBlowOffFilter1) * b;
+        const float band = m_fiBlowOffFilter0 - m_fiBlowOffFilter1; // high-pass
+
+        blowOff = band * 14000.0f * m_fiBlowOffEnvelope;
+        m_fiBlowOffEnvelope *= std::exp(-dt / 0.12f);
+    }
+
+    return whistle + blowOff;
 }
 
 double Synthesizer::getLevelerGain() {

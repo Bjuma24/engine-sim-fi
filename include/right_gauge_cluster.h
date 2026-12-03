@@ -26,6 +26,7 @@ class RightGaugeCluster : public UiElement {
         void setEngine(Engine *engine);
         void setUnits();
         double getManifoldPressureWithUnits(double ambientPressure);
+        void configureBoostGauge();
 
         Simulator *m_simulator;
 
@@ -53,6 +54,8 @@ class RightGaugeCluster : public UiElement {
         std::string m_speedUnits;
         std::string m_pressureUnits;
         bool m_isAbsolute;
+        bool m_boostGaugeActive;
+        float m_boostGaugeMax;
 };
 
 #endif /* ATG_ENGINE_SIM_GAUGE_CLUSTER_H */

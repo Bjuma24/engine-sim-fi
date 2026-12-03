@@ -88,6 +88,10 @@ class Synthesizer {
 
         int16_t renderAudio(int inputOffset);
 
+        // Turbo whistle / supercharger whine and blow-off valve sound.
+        // Called from the simulation thread; read by the audio thread.
+        void setForcedInductionAudio(float whistleFrequency, float whistleAmplitude, float blowOff);
+
         double getLevelerGain();
         AudioParameters getAudioParameters();
         void setAudioParameters(const AudioParameters &params);
@@ -119,6 +123,20 @@ class Synthesizer {
         std::condition_variable m_cv0;
 
         ProcessingFilters *m_filters;
+
+        // Forced induction audio
+        float renderForcedInductionAudio();
+
+        std::atomic<float> m_fiWhistleFrequency;
+        std::atomic<float> m_fiWhistleAmplitude;
+        std::atomic<float> m_fiBlowOffTrigger;
+
+        double m_fiWhistlePhase;
+        float m_fiWhistleFrequencySmoothed;
+        float m_fiWhistleAmplitudeSmoothed;
+        float m_fiBlowOffEnvelope;
+        float m_fiBlowOffFilter0;
+        float m_fiBlowOffFilter1;
 };
 
 #endif /* ATG_ENGINE_SIM_ENGINE_SYNTHESIZER_H */

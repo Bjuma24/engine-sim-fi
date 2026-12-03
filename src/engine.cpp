@@ -311,6 +311,39 @@ double Engine::getManifoldPressure() const {
     return pressureSum / m_intakeCount;
 }
 
+bool Engine::hasForcedInduction() const {
+    for (int i = 0; i < m_intakeCount; ++i) {
+        if (m_intakes[i].hasForcedInduction()) return true;
+    }
+
+    return false;
+}
+
+double Engine::getBoostPressure() const {
+    double boost = 0.0;
+    int count = 0;
+    for (int i = 0; i < m_intakeCount; ++i) {
+        if (m_intakes[i].hasForcedInduction()) {
+            boost += m_intakes[i].getForcedInduction()->getBoost();
+            ++count;
+        }
+    }
+
+    return (count > 0) ? boost / count : 0.0;
+}
+
+double Engine::getMaxBoostPressure() const {
+    double maxBoost = 0.0;
+    for (int i = 0; i < m_intakeCount; ++i) {
+        if (m_intakes[i].hasForcedInduction()) {
+            const double b = m_intakes[i].getForcedInduction()->getMaxBoost();
+            if (b > maxBoost) maxBoost = b;
+        }
+    }
+
+    return maxBoost;
+}
+
 double Engine::getIntakeAfr() const {
     double totalOxygen = 0.0;
     double totalFuel = 0.0;

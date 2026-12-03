@@ -32,8 +32,13 @@ jobs:
       - name: Install SDL2, SDL2_image and Boost (vcpkg)
         run: |
           $vcpkg = "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe"
-          & $vcpkg install sdl2:x64-windows sdl2-image:x64-windows boost-filesystem:x64-windows-static-md 2>&1 |
-            Tee-Object -FilePath ci-logs/02-vcpkg.txt
+          for ($i = 1; $i -le 4; $i++) {
+            & $vcpkg install sdl2:x64-windows sdl2-image:x64-windows boost-filesystem:x64-windows-static-md 2>&1 |
+              Tee-Object -FilePath ci-logs/02-vcpkg.txt
+            if ($LASTEXITCODE -eq 0) { break }
+            Write-Host "vcpkg failed (attempt $i), retrying in 30 s"
+            Start-Sleep -Seconds 30
+          }
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Patch piranha for Boost >= 1.85

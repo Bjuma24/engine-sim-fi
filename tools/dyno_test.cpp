@@ -139,6 +139,16 @@ int main(int argc, char **argv) {
     engine->getIgnitionModule()->m_enabled = true;
     engine->setSpeedControl(1.0);
 
+    // Crank the engine with the starter first so that it spins in the
+    // normal direction (the dyno keeps whatever direction the crank has).
+    engine->setSpeedControl(0.2);
+    simulator->m_starterMotor.m_enabled = true;
+    run(simulator, 1.5, [] {});
+    simulator->m_starterMotor.m_enabled = false;
+    std::printf("  after starting: %.0f rpm (%s)\n",
+        engine->getRpm(), engine->isSpinningCw() ? "normal direction" : "REVERSED");
+
+    engine->setSpeedControl(1.0);
     simulator->m_dyno.m_enabled = true;
     simulator->m_dyno.m_hold = true;
 
